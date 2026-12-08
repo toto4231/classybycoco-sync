@@ -1,0 +1,178 @@
+#!/usr/bin/env python3
+"""Conecta el catálogo de Vivri con tu tienda de Shopify.
+  python shopify_sync.py --emparejar                 liga cada producto de Shopify con su ficha de Vivri
+  python shopify_sync.py --sincronizar               SIMULACIÓN: solo dice qué cambiaría (no toca nada)
+  python shopify_sync.py --sincronizar --aplicar     cambia la tienda de verdad
+  agrega  --solo <slug>  para probar con una sola pieza.
+Variables de entorno: SHOPIFY_SHOP (ej. classybycoco), SHOPIFY_CLIENT_ID, SHOPIFY_CLIENT_SECRET"""
+import json, os, re, sys, time, unicodedata, pathlib, urllib.request, urllib.error
+import discover_vivri as dv
+
+API = "2026-10"
+STOCK_QTY = 10               # cuántas piezas "hay" cuando Vivri dice que sí hay
+ACTUALIZAR_PRECIOS = False   # False = solo avisa si Vivri cambió un precio
+ROOT = pathlib.Path(__file__).parent
+SHOP = os.environ.get("SHOPIFY_SHOP", "").replace(".myshopify.com", "")
+_tok = {}
+
+def leer(nombre, defecto):
+    p = ROOT / nombre
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else defecto
+def guardar(nombre, data):
+    (ROOT / nombre).write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+
+def http(url, body, headers):
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json", **headers})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.loads(r.read().decode())
+    except urllib.error.HTTPError as e:
+        raise SystemExit("ERROR de Shopify (%s): %s" % (e.code, e.read().decode()[:300]))
+
+def token():
+    if "t" not in _tok:
+        if not (SHOP and os.environ.get("SHOPIFY_CLIENT_ID") and os.environ.get("SHOPIFY_CLIENT_SECRET")):
+            raise SystemExit("ERROR: faltan SHOPIFY_SHOP / SHOPIFY_CLIENT_ID / SHOPIFY_CLIENT_SECRET.")
+        r = http("https://%s.myshopify.com/admin/oauth/access_token" % SHOP,
+                 {"client_id": os.environ["SHOPIFY_CLIENT_ID"], "client_secret": os.environ["SHOPIFY_CLIENT_SECRET"],
+                  "grant_type": "client_credentials"}, {})
+        if "access_token" not in r: raise SystemExit("ERROR: Shopify no entregó acceso: %s" % r)
+        _tok["t"] = r["access_token"]
+    return _tok["t"]
+
+def gql(query, variables=None):
+    for intento in range(4):
+        r = http("https://%s.myshopify.com/admin/api/%s/graphql.json" % (SHOP, API),
+                 {"query": query, "variables": variables or {}}, {"X-Shopify-Access-Token": token()})
+        if "errors" in r and "THROTTLED" in json.dumps(r["errors"]):
+            time.sleep(2 + intento * 2); continue
+        if "errors" in r: raise SystemExit("ERROR GraphQL: %s" % json.dumps(r["errors"])[:400])
+        return r["data"]
+    raise SystemExit("ERROR: Shopify pide ir más despacio; reintenta más tarde.")
+
+def revisar(data, clave):
+    errs = (data.get(clave) or {}).get("userErrors") or []
+    if errs: raise SystemExit("ERROR en %s: %s" % (clave, json.dumps(errs)[:300]))
+
+PRODUCTOS = """query($after:String){ products(first:20, after:$after){ pageInfo{hasNextPage endCursor}
+ nodes{ id title status variants(first:50){ nodes{ id title price inventoryPolicy selectedOptions{name value}
+  inventoryItem{ id tracked inventoryLevels(first:5){ nodes{ location{id} quantities(names:["available"]){quantity} } } } } } } } }"""
+
+def productos_shopify():
+    out, after = {}, None
+    while True:
+        d = gql(PRODUCTOS, {"after": after})["products"]
+        for p in d["nodes"]: out[p["id"]] = p
+        if not d["pageInfo"]["hasNextPage"]: return out
+        after = d["pageInfo"]["endCursor"]
+
+def norm(s):
+    s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", " ", s).strip()
+
+# ---------- 1) emparejar ----------
+def emparejar():
+    shop = productos_shopify()
+    vivri, n = {}, 1
+    while n <= dv.MAX_PAG:
+        if n > 1: time.sleep(dv.DELAY)
+        html = dv.fetch(dv.BASE + dv.CATEGORIA + (dv.PAGINA % n if n > 1 else ""))
+        if html is None: raise SystemExit("ERROR de red leyendo Vivri, página %d" % n)
+        pag = dv.productos(html)
+        if not [s for s in pag if s not in vivri]: break
+        vivri.update(pag); n += 1
+    if not vivri: raise SystemExit("ERROR: no se encontró ningún producto en Vivri.")
+    idx = {}
+    for slug, d in vivri.items():
+        if not dv.IGNORAR.search(d["n"]): idx.setdefault(norm(d["n"]), []).append(slug)
+    mapa, sin = {}, []
+    for pid, p in shop.items():
+        c = idx.get(norm(p["title"]), [])
+        if len(c) == 1: mapa[pid] = {"slug": c[0], "titulo": p["title"]}
+        else: sin.append({"id": pid, "titulo": p["title"], "motivo": "no se encontró en Vivri" if not c else "varias coincidencias", "opciones": c})
+    guardar("mapa.json", mapa); guardar("sin_pareja.json", sin)
+    guardar("products.json", sorted({m["slug"] for m in mapa.values()}))
+    print("Vivri: %d productos · Shopify: %d productos · emparejados: %d · sin pareja: %d" % (len(vivri), len(shop), len(mapa), len(sin)))
+    for s in sin: print("  SIN PAREJA:", s["titulo"], "-", s["motivo"], s["opciones"])
+
+# ---------- 2) sincronizar ----------
+def tallaLabel(v):
+    for o in v["selectedOptions"]:
+        if norm(o["name"]) in ("talla", "size"): return norm(o["value"]).replace(" ", "")
+    return norm(v["selectedOptions"][0]["value"]).replace(" ", "") if v["selectedOptions"] else ""
+
+def cantidad(v):
+    niv = v["inventoryItem"]["inventoryLevels"]["nodes"]
+    if not niv: return None, None
+    return niv[0]["quantities"][0]["quantity"], niv[0]["location"]["id"]
+
+def planear(prod, item):
+    """Devuelve la lista de acciones para un producto de Shopify, según lo que dice Vivri."""
+    acc, st = [], item.get("status")
+    if st == "desconocido" or st is None: return [("aviso", "sin datos confiables de Vivri todavía; no se toca")]
+    if st == "eliminado":
+        return [("borrador", "Vivri ya no tiene esta pieza: la pasaría a borrador")] if prod["status"] == "ACTIVE" else []
+    tallas = {norm(k).replace(" ", ""): v for k, v in (item.get("tallas") or {}).items()}
+    pr = item.get("price")
+    for v in prod["variants"]["nodes"]:
+        lab = tallaLabel(v)
+        if st == "agotado": hay = False
+        elif tallas:
+            if lab not in tallas: acc.append(("aviso", "talla %s no aparece en Vivri; no se toca" % (lab or v["title"]))); continue
+            hay = tallas[lab]
+        else: hay = (st == "disponible")
+        nombre = "talla %s" % v["title"]
+        if v["inventoryPolicy"] != "DENY": acc.append(("politica", nombre, v["id"], "no permitir vender sin inventario"))
+        if not v["inventoryItem"]["tracked"]: acc.append(("rastrear", nombre, v["inventoryItem"]["id"], "activar conteo de inventario"))
+        q, loc = cantidad(v)
+        if hay and not (q and q > 0): acc.append(("cantidad", nombre, v["inventoryItem"]["id"], loc, STOCK_QTY, "Vivri: hay → inventario %d" % STOCK_QTY))
+        if not hay and q != 0: acc.append(("cantidad", nombre, v["inventoryItem"]["id"], loc, 0, "Vivri: AGOTADA → inventario 0"))
+        if pr and abs(float(v["price"]) - pr) > 0.01: acc.append(("precio", nombre, v["id"], pr, "Vivri cambió el precio: $%s → $%s" % (v["price"], pr)))
+    return acc
+
+def aplicar_accion(prod, a, loc_default):
+    k = a[0]
+    if k == "politica":
+        r = gql("mutation($p:ID!,$v:[ProductVariantsBulkInput!]!){productVariantsBulkUpdate(productId:$p,variants:$v){userErrors{field message}}}",
+                {"p": prod["id"], "v": [{"id": a[2], "inventoryPolicy": "DENY"}]}); revisar(r, "productVariantsBulkUpdate")
+    elif k == "rastrear":
+        r = gql("mutation($i:ID!){inventoryItemUpdate(id:$i,input:{tracked:true}){userErrors{field message}}}", {"i": a[2]}); revisar(r, "inventoryItemUpdate")
+    elif k == "cantidad":
+        loc = a[3] or loc_default
+        if not a[3]:
+            r = gql("mutation($i:ID!,$l:ID!){inventoryActivate(inventoryItemId:$i,locationId:$l){userErrors{field message}}}", {"i": a[2], "l": loc}); revisar(r, "inventoryActivate")
+        r = gql("mutation($in:InventorySetQuantitiesInput!){inventorySetQuantities(input:$in){userErrors{field message}}}",
+                {"in": {"name": "available", "reason": "correction", "ignoreCompareQuantity": True,
+                        "quantities": [{"inventoryItemId": a[2], "locationId": loc, "quantity": a[4]}]}}); revisar(r, "inventorySetQuantities")
+    elif k == "precio" and ACTUALIZAR_PRECIOS:
+        r = gql("mutation($p:ID!,$v:[ProductVariantsBulkInput!]!){productVariantsBulkUpdate(productId:$p,variants:$v){userErrors{field message}}}",
+                {"p": prod["id"], "v": [{"id": a[2], "price": "%.2f" % a[3]}]}); revisar(r, "productVariantsBulkUpdate")
+    elif k == "borrador":
+        r = gql("mutation($i:ID!){productUpdate(input:{id:$i,status:DRAFT}){userErrors{field message}}}", {"i": prod["id"]}); revisar(r, "productUpdate")
+
+def sincronizar(aplicar, solo=None):
+    cat = leer("catalog.json", {"items": {}})["items"]; mapa = leer("mapa.json", {})
+    if not mapa: raise SystemExit("Falta mapa.json: corre primero --emparejar.")
+    shop = productos_shopify()
+    loc = gql("{locations(first:5){nodes{id isActive}}}")["locations"]["nodes"]
+    loc_default = next((l["id"] for l in loc if l["isActive"]), None)
+    total = cambios = 0
+    for pid, m in mapa.items():
+        if solo and m["slug"] != solo: continue
+        if pid not in shop: print("AVISO: el producto '%s' ya no existe en Shopify" % m["titulo"]); continue
+        item = cat.get(m["slug"])
+        if not item: print("AVISO: sin datos de Vivri para '%s' (corre sync_vivri.py)" % m["titulo"]); continue
+        for a in planear(shop[pid], item):
+            total += 1
+            if a[0] == "aviso": print("  [aviso] %s · %s" % (m["titulo"], a[1])); continue
+            if a[0] == "precio" and not ACTUALIZAR_PRECIOS: print("  [precio, solo aviso] %s · %s · %s" % (m["titulo"], a[1], a[4])); continue
+            desc = a[-1]; cambios += 1
+            print("  [%s] %s · %s" % ("APLICADO" if aplicar else "SIMULACIÓN", m["titulo"], (a[1] + ": " if a[0] != "borrador" else "") + desc))
+            if aplicar: aplicar_accion(shop[pid], a, loc_default)
+    print("%s: %d cambios %s." % ("Listo" if aplicar else "Simulación terminada", cambios, "aplicados" if aplicar else "propuestos (no se tocó la tienda)"))
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    if "--emparejar" in a: emparejar()
+    elif "--sincronizar" in a: sincronizar("--aplicar" in a, a[a.index("--solo") + 1] if "--solo" in a else None)
+    else: print(__doc__)
