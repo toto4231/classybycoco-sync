@@ -1,0 +1,29 @@
+name: 2-sincronizar
+# Por ahora SOLO a mano. Cuando todo esté probado, quita el # de las dos líneas de "schedule" para que corra solo cada 3 horas.
+on:
+  workflow_dispatch: {}
+  # schedule:
+  #   - cron: "7 */3 * * *"
+permissions: { contents: write }
+concurrency: vivri
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Leer Vivri
+        run: python sync_vivri.py
+      - name: Guardar lectura
+        if: always()
+        run: |
+          git config user.name "sync-bot"; git config user.email "bot@users.noreply.github.com"
+          git add catalog.json
+          git diff --cached --quiet || (git commit -m "catalogo actualizado" && git pull --rebase && git push)
+      - name: Actualizar Shopify (simulación a menos que APLICAR_SHOPIFY = si)
+        run: python shopify_sync.py --sincronizar ${{ vars.APLICAR_SHOPIFY == 'si' && '--aplicar' || '' }}
+        env:
+          SHOPIFY_SHOP: ${{ secrets.SHOPIFY_SHOP }}
+          SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+          SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
