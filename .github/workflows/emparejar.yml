@@ -1,0 +1,21 @@
+name: 1-emparejar
+# Se corre A MANO (botón "Run workflow"). Liga cada producto de tu Shopify con su ficha de Vivri.
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  emparejar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python shopify_sync.py --emparejar
+        env:
+          SHOPIFY_SHOP: ${{ secrets.SHOPIFY_SHOP }}
+          SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+          SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
+      - name: Guardar resultado
+        run: |
+          git config user.name "sync-bot"; git config user.email "bot@users.noreply.github.com"
+          git add mapa.json sin_pareja.json products.json
+          git diff --cached --quiet || (git commit -m "emparejado" && git pull --rebase && git push)
