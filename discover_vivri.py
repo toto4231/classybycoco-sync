@@ -24,17 +24,48 @@ def leer_json(nombre, defecto):
 def guardar(nombre, data):
     (ROOT / nombre).write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
 
-def fetch(url):
+_ses = {}
+def _cliente():
+    """Cliente que se identifica como un Chrome real (Vivri rechaza al Python normal). Se instala solo."""
+    if "cr" not in _ses:
+        try:
+            from curl_cffi import requests as cr
+        except ImportError:
+            import subprocess
+            if subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", "curl_cffi"]).returncode != 0:
+                subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", "--break-system-packages", "curl_cffi"])
+            try: from curl_cffi import requests as cr
+            except ImportError: cr = None
+        _ses["cr"] = cr
+    return _ses["cr"]
+
+def get(url):
+    """-> (estado HTTP, url final, texto). Estado 0 = no hubo conexión."""
+    cr = _cliente()
     try:
-        req = urllib.request.Request(url, headers=HEADERS)
-        with urllib.request.urlopen(req, timeout=30) as r:
-            return r.read().decode("utf-8", "replace")
+        if cr:
+            if "s" not in _ses:                                    # sesión con cookies, como un navegador
+                _ses["s"] = cr.Session(impersonate="chrome")
+                try: _ses["s"].get(BASE, headers={"Accept-Language": "es-MX,es;q=0.9"}, timeout=30)
+                except Exception: pass
+                time.sleep(1)
+            r = _ses["s"].get(url, headers={"Accept-Language": "es-MX,es;q=0.9"}, timeout=30)
+            st, fin, txt = r.status_code, str(r.url), r.text
+        else:
+            req = urllib.request.Request(url, headers=HEADERS)
+            with urllib.request.urlopen(req, timeout=30) as r:
+                st, fin, txt = r.status, r.geturl(), r.read().decode("utf-8", "replace")
     except urllib.error.HTTPError as e:
-        print("  Vivri respondió con error HTTP %s al pedir %s" % (e.code, url))
-        return None
+        st, fin, txt = e.code, "", ""
     except Exception as e:
         print("  No se pudo conectar con Vivri (%s: %s) al pedir %s" % (type(e).__name__, e, url))
-        return None
+        return 0, "", ""
+    if st not in (200, 404): print("  Vivri respondió con error HTTP %s al pedir %s" % (st, url))
+    return st, fin, txt
+
+def fetch(url):
+    st, _, txt = get(url)
+    return txt if st == 200 else None
 
 def productos(html):
     """Saca slug, nombre, precio e imagen de cada tarjeta de producto del listado."""

@@ -3,6 +3,7 @@
 Solo librería estándar. Uso: python sync_vivri.py"""
 import json, re, sys, time, datetime, pathlib, urllib.request, urllib.error
 from html import unescape
+import discover_vivri as dv
 
 BASE = "https://www.vivri.center/"
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
@@ -17,16 +18,7 @@ ROOT = pathlib.Path(__file__).parent
 AGOTADO = re.compile(r"agotad|sin disponibilidad|no disponible|sin existencias")
 
 def fetch(slug):
-    req = urllib.request.Request(BASE + slug, headers=HEADERS)
-    try:
-        with urllib.request.urlopen(req, timeout=30) as r:
-            return r.status, r.geturl(), r.read().decode("utf-8", "replace")
-    except urllib.error.HTTPError as e:
-        if e.code != 404: print("  Vivri respondió con error HTTP %s en %s" % (e.code, slug))
-        return e.code, "", ""
-    except Exception as e:
-        print("  No se pudo conectar con Vivri (%s: %s)" % (type(e).__name__, e))
-        return 0, "", ""          # error de red: NO es "eliminado"
+    return dv.get(BASE + slug)       # (estado, url final, texto); estado 0 = error de red, NO es "eliminado"
 
 def texto(html):
     t = re.sub(r"<script.*?</script>|<style.*?</style>", " ", html, flags=re.S | re.I)
