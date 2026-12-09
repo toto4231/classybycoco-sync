@@ -10,7 +10,10 @@ CATEGORIA = "joyeria-coco-jewel-2"      # página de categoría de Coco Jewel
 PAGINA = "?pagenumber=%d"               # así pagina nopCommerce (confirmar en la primera corrida)
 MAX_PAG, DELAY = 40, 3
 IGNORAR = re.compile(r"bolsa|empaque", re.I)   # cosas que no son joyería
-UA = "Mozilla/5.0 (compatible; CatalogSync/1.0)"
+UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
+      "Chrome/131.0.0.0 Safari/537.36")
+HEADERS = {"User-Agent": UA, "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+           "Accept-Language": "es-MX,es;q=0.9", "Upgrade-Insecure-Requests": "1"}
 ROOT = pathlib.Path(__file__).parent
 CATS = [("collar|cadena|rosario|gargantilla", "Collares"), ("broquel|arete|arracada|candongas", "Aretes"),
         ("anillo|sortija", "Anillos"), ("pulsera|esclava|brazalete", "Pulseras")]
@@ -23,10 +26,14 @@ def guardar(nombre, data):
 
 def fetch(url):
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "es-MX"})
+        req = urllib.request.Request(url, headers=HEADERS)
         with urllib.request.urlopen(req, timeout=30) as r:
             return r.read().decode("utf-8", "replace")
-    except Exception:
+    except urllib.error.HTTPError as e:
+        print("  Vivri respondió con error HTTP %s al pedir %s" % (e.code, url))
+        return None
+    except Exception as e:
+        print("  No se pudo conectar con Vivri (%s: %s) al pedir %s" % (type(e).__name__, e, url))
         return None
 
 def productos(html):

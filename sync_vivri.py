@@ -5,7 +5,10 @@ import json, re, sys, time, datetime, pathlib, urllib.request, urllib.error
 from html import unescape
 
 BASE = "https://www.vivri.center/"
-UA = "Mozilla/5.0 (compatible; CatalogSync/1.0)"
+UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
+      "Chrome/131.0.0.0 Safari/537.36")
+HEADERS = {"User-Agent": UA, "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+           "Accept-Language": "es-MX,es;q=0.9", "Upgrade-Insecure-Requests": "1"}
 DELAY = 3          # segundos entre peticiones (no saturar a Vivri)
 CONFIRMAR = 2      # corridas seguidas antes de marcar agotado/eliminado
 MAX_FALLAS = 0.30  # si más de 30% sale "desconocido", la corrida falla y GitHub te avisa
@@ -14,13 +17,15 @@ ROOT = pathlib.Path(__file__).parent
 AGOTADO = re.compile(r"agotad|sin disponibilidad|no disponible|sin existencias")
 
 def fetch(slug):
-    req = urllib.request.Request(BASE + slug, headers={"User-Agent": UA, "Accept-Language": "es-MX"})
+    req = urllib.request.Request(BASE + slug, headers=HEADERS)
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
             return r.status, r.geturl(), r.read().decode("utf-8", "replace")
     except urllib.error.HTTPError as e:
+        if e.code != 404: print("  Vivri respondió con error HTTP %s en %s" % (e.code, slug))
         return e.code, "", ""
-    except Exception:
+    except Exception as e:
+        print("  No se pudo conectar con Vivri (%s: %s)" % (type(e).__name__, e))
         return 0, "", ""          # error de red: NO es "eliminado"
 
 def texto(html):
