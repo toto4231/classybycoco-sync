@@ -7,13 +7,14 @@ from html import unescape
 
 BASE = "https://www.vivri.center/"
 CATEGORIA = "joyeria-coco-jewel-2"      # página de categoría de Coco Jewel
-PAGINA = "?pagenumber=%d"               # así pagina nopCommerce (confirmar en la primera corrida)
+PAGINA = "?pagenumber=%d"               # así pagina nopCommerce (confirmado: 26 páginas)
 MAX_PAG, DELAY = 40, 3
 IGNORAR = re.compile(r"bolsa|empaque", re.I)   # cosas que no son joyería
-UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
-      "Chrome/131.0.0.0 Safari/537.36")
-HEADERS = {"User-Agent": UA, "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-           "Accept-Language": "es-MX,es;q=0.9", "Upgrade-Insecure-Requests": "1"}
+# Vivri tiene un firewall de Amazon (AWS WAF) que manda a "Human Verification" (error 405) a
+# los programas que se hacen pasar por navegador. Un programa que se identifica como tal sí pasa
+# (probado desde GitHub Actions el 10 dic 2026). Por eso NO nos disfrazamos de Chrome.
+UA = "ClassySync/1.0 (inventario de tienda Classy by Coco Jewel)"
+HEADERS = {"User-Agent": UA}
 ROOT = pathlib.Path(__file__).parent
 CATS = [("collar|cadena|rosario|gargantilla", "Collares"), ("broquel|arete|arracada|candongas", "Aretes"),
         ("anillo|sortija", "Anillos"), ("pulsera|esclava|brazalete", "Pulseras")]
@@ -24,39 +25,19 @@ def leer_json(nombre, defecto):
 def guardar(nombre, data):
     (ROOT / nombre).write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
 
-_ses = {}
-def _cliente():
-    """Cliente que se identifica como un Chrome real (Vivri rechaza al Python normal). Se instala solo."""
-    if "cr" not in _ses:
-        try:
-            from curl_cffi import requests as cr
-        except ImportError:
-            import subprocess
-            if subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", "curl_cffi"]).returncode != 0:
-                subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", "--break-system-packages", "curl_cffi"])
-            try: from curl_cffi import requests as cr
-            except ImportError: cr = None
-        _ses["cr"] = cr
-    return _ses["cr"]
-
 def get(url):
     """-> (estado HTTP, url final, texto). Estado 0 = no hubo conexión."""
-    cr = _cliente()
     try:
-        if cr:
-            if "s" not in _ses:                                    # sesión con cookies, como un navegador
-                _ses["s"] = cr.Session(impersonate="chrome")
-                try: _ses["s"].get(BASE, headers={"Accept-Language": "es-MX,es;q=0.9"}, timeout=30)
-                except Exception: pass
-                time.sleep(1)
-            r = _ses["s"].get(url, headers={"Accept-Language": "es-MX,es;q=0.9"}, timeout=30)
-            st, fin, txt = r.status_code, str(r.url), r.text
-        else:
-            req = urllib.request.Request(url, headers=HEADERS)
-            with urllib.request.urlopen(req, timeout=30) as r:
-                st, fin, txt = r.status, r.geturl(), r.read().decode("utf-8", "replace")
+        req = urllib.request.Request(url, headers=HEADERS)
+        with urllib.request.urlopen(req, timeout=30) as r:
+            st, fin, txt = r.status, r.geturl(), r.read().decode("utf-8", "replace")
     except urllib.error.HTTPError as e:
         st, fin, txt = e.code, "", ""
+        try:
+            if "Human Verification" in e.read().decode("utf-8", "replace"):
+                print("  OJO: el firewall de Vivri pidió verificación humana al pedir %s" % url)
+        except Exception:
+            pass
     except Exception as e:
         print("  No se pudo conectar con Vivri (%s: %s) al pedir %s" % (type(e).__name__, e, url))
         return 0, "", ""
