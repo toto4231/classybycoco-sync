@@ -4,6 +4,11 @@ Solo librería estándar. Uso: python sync_vivri.py"""
 import json, re, sys, time, datetime, pathlib, urllib.request, urllib.error
 from html import unescape
 import discover_vivri as dv
+import stock_vivri
+
+# Stock exacto: se pregunta al carrito de Vivri (como visitante) cuántas piezas hay, y ese número
+# se pone en Shopify. True = en todas las piezas; False = solo en las de "poca disponibilidad".
+CONSULTAR_TODAS = True
 
 BASE = "https://www.vivri.center/"
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
@@ -97,15 +102,26 @@ def confirmar_tallas(item, nuevas):
     item["tallas"], item["tallas_pend"] = res, pend
 
 def leer(slug):
-    code, final, html = fetch(slug)
+    op = None
+    if CONSULTAR_TODAS: op, code, final, html = stock_vivri.abrir(slug)   # misma visita sirve para el carrito
+    else: code, final, html = fetch(slug)
     if code == 0: return {"status": "desconocido", "motivo": "error de red"}
     if code == 404 or final.rstrip("/") == BASE.rstrip("/"):
         return {"status": "eliminado"}
     if code != 200: return {"status": "desconocido", "motivo": "HTTP %s" % code}
     st, tl = estado(html)
-    return {"status": st, "tallas": tl, "price": precio(html),
-            "n": (meta(html, "og:title") or "").replace("VIVRI |", "").strip() or None,
-            "img": meta(html, "og:image")}
+    res = {"status": st, "tallas": tl, "price": precio(html),
+           "n": (meta(html, "og:title") or "").replace("VIVRI |", "").strip() or None,
+           "img": meta(html, "og:image")}
+    # Las piezas con tallas no se consultan: el carrito solo diría el stock de una talla.
+    if st == "disponible" and not tl and (CONSULTAR_TODAS or "poca" in (disponibilidad(html) or "")):
+        if op is None: time.sleep(DELAY)
+        n, por_que = stock_vivri.consultar(slug, op=op, html=html)
+        if n is None: print("  (no se pudo saber el stock exacto de %s: %s)" % (slug, por_que))
+        else:
+            res["stock"] = n
+            if n == 0: res["status"] = "agotado"      # pasa por la misma confirmación de 2 lecturas
+    return res
 
 def main():
     slugs = json.loads((ROOT / "products.json").read_text(encoding="utf-8"))
@@ -129,11 +145,13 @@ def main():
             item["status"] = st if s >= CONFIRMAR else old.get("status", "desconocido")
         else:
             item["status"] = st; item["strikes"] = 0
+        if st != "desconocido": item["stock"] = new.get("stock")   # None = no se consultó (hay de sobra)
         if st != "desconocido" and new.get("tallas"):
             confirmar_tallas(item, plano(new["tallas"]))
         out[slug] = item
         tl = item.get("tallas") or {}
         det = ("  tallas: " + " ".join("%s=%s" % (k, "si" if v else "AGOTADA") for k, v in tl.items())) if tl else ""
+        if item.get("stock") is not None: det += "  stock exacto: %d" % item["stock"]
         print("%-60s %s%s%s" % (slug[:60], item["status"], " (verificando)" if item["strikes"] and item["status"] != st else "", det))
     data = {"updated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "items": out}
     prev_file.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")

@@ -22,13 +22,22 @@ def _pedir(op, url, datos=None, extra=None):
     body = urllib.parse.urlencode(datos).encode() if datos is not None else None
     try:
         with op.open(urllib.request.Request(url, data=body, headers=h), timeout=30) as r:
-            return r.status, r.read().decode("utf-8", "replace")
+            return r.status, r.geturl(), r.read().decode("utf-8", "replace")
     except urllib.error.HTTPError as e:
         try: txt = e.read().decode("utf-8", "replace")
         except Exception: txt = ""
-        return e.code, txt
+        return e.code, "", txt
     except Exception as e:
-        return 0, "%s: %s" % (type(e).__name__, e)
+        return 0, "", "%s: %s" % (type(e).__name__, e)
+
+
+def abrir(slug):
+    """Abre la ficha como visitante nuevo. -> (navegación, estado HTTP, url final, html).
+    La misma navegación sirve después para consultar el carrito sin volver a pedir la ficha."""
+    op = _abridor()
+    st, fin, html = _pedir(op, dv.BASE + slug)
+    if st not in (200, 404): print("  Vivri respondió con error HTTP %s al pedir %s" % (st, slug))
+    return op, st, fin, html
 
 
 def _formulario(html):
@@ -54,12 +63,13 @@ def _formulario(html):
     return campos
 
 
-def consultar(slug, detalle=False):
-    """-> (piezas, explicación). piezas = None si no se pudo saber."""
-    op = _abridor()
-    st, html = _pedir(op, dv.BASE + slug)
-    if detalle: print("  ficha: HTTP %s, %d caracteres" % (st, len(html)))
-    if st != 200: return None, "la ficha respondió HTTP %s" % st
+def consultar(slug, detalle=False, op=None, html=None):
+    """-> (piezas, explicación). piezas = None si no se pudo saber.
+    Si ya se abrió la ficha con abrir(), se pasan op y html para no pedirla dos veces."""
+    if op is None or html is None:
+        op, st, _, html = abrir(slug)
+        if detalle: print("  ficha: HTTP %s, %d caracteres" % (st, len(html)))
+        if st != 200: return None, "la ficha respondió HTTP %s" % st
     url = re.search(r'(/addproducttocart/details/\d+/\d+)', html)
     if not url: return None, "no encontré el botón de agregar al carrito en la ficha"
     campos = _formulario(html)
@@ -70,7 +80,7 @@ def consultar(slug, detalle=False):
         print("  botón: %s" % url.group(1))
         print("  campos que se envían: %s" % ", ".join("%s=%s" % (k, ("…" if "Token" in k else v)) for k, v in campos.items()))
     time.sleep(1)
-    st, txt = _pedir(op, dv.BASE.rstrip("/") + url.group(1), campos,
+    st, _, txt = _pedir(op, dv.BASE.rstrip("/") + url.group(1), campos,
                      {"X-Requested-With": "XMLHttpRequest", "Accept": "application/json, text/javascript, */*",
                       "Referer": dv.BASE + slug})
     if detalle: print("  respuesta del carrito: HTTP %s · %s" % (st, txt[:600].replace("\n", " ")))
@@ -81,6 +91,7 @@ def consultar(slug, detalle=False):
     msg = r.get("message")
     msg = " ".join(msg) if isinstance(msg, list) else str(msg or "")
     msg = unescape(re.sub(r"<[^>]+>", " ", msg)).strip()
+    if re.search(r"fuera de stock|no disponible|agotad", msg, re.I): return 0, msg
     nums = re.findall(r"\d+", msg)
     if re.search(r"m[aá]xim|disponib|existenc|stock|inventario", msg, re.I) and nums:
         return int(nums[-1]), msg

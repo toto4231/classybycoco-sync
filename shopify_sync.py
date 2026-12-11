@@ -12,7 +12,7 @@ import discover_vivri as dv
 import sync_vivri as sv
 
 API = "2026-10"
-STOCK_QTY = 5                # cuántas piezas "hay" cuando Vivri dice que sí hay (también es el máximo)
+STOCK_QTY = 5                # piezas que se ponen cuando no se sabe el número exacto (p. ej. tallas de anillos)
 ACTUALIZAR_PRECIOS = False   # False = solo avisa si Vivri cambió un precio
 PARECIDO = 0.88              # qué tan parecidos deben ser dos nombres para emparejarlos solos (0 a 1)
 ROOT = pathlib.Path(__file__).parent
@@ -197,6 +197,10 @@ def planear(prod, item):
         return [("borrador", "Vivri ya no tiene esta pieza: la pasaría a borrador")] if prod["status"] == "ACTIVE" else []
     tallas = {norm(k).replace(" ", ""): v for k, v in (item.get("tallas") or {}).items()}
     pr = item.get("price")
+    stock = item.get("stock")          # stock exacto de Vivri (carrito), si se pudo consultar
+    exacto = isinstance(stock, int) and stock > 0
+    objetivo = stock if exacto else STOCK_QTY
+    detalle = "Vivri tiene %d → inventario %d" % (stock, objetivo) if exacto else "Vivri: hay → inventario %d" % objetivo
     for v in prod["variants"]["nodes"]:
         lab = tallaLabel(v)
         if st == "agotado": hay = False
@@ -208,7 +212,8 @@ def planear(prod, item):
         nombre = "talla %s" % v["title"] if v["title"] != "Default Title" else "pieza"
         if not v["inventoryItem"]["tracked"]: acc.append(("rastrear", nombre, v["inventoryItem"]["id"], "activar conteo de inventario"))
         q, loc = cantidad(v)
-        if hay and not (q and 0 < q <= STOCK_QTY): acc.append(("cantidad", nombre, v["inventoryItem"]["id"], loc, STOCK_QTY, q, "Vivri: hay → inventario %d" % STOCK_QTY))
+        # Con número exacto, Shopify queda igual que Vivri; sin él, se pone STOCK_QTY solo si está en 0 o por encima.
+        if hay and (q != objetivo if exacto else not (q and 0 < q <= objetivo)): acc.append(("cantidad", nombre, v["inventoryItem"]["id"], loc, objetivo, q, detalle))
         if not hay and q != 0: acc.append(("cantidad", nombre, v["inventoryItem"]["id"], loc, 0, q, "Vivri: AGOTADA → inventario 0"))
         if v["inventoryPolicy"] != "DENY": acc.append(("politica", nombre, v["id"], "no permitir vender sin inventario"))
         if pr and abs(float(v["price"]) - pr) > 0.01: acc.append(("precio", nombre, v["id"], pr, "Vivri cambió el precio: $%s → $%s" % (v["price"], pr)))
