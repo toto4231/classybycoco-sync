@@ -70,7 +70,8 @@ def productos_shopify():
         if not d["pageInfo"]["hasNextPage"]: return out
         after = d["pageInfo"]["endCursor"]
 
-ERRATAS = {"borquel": "broquel", "trejido": "tejido"}   # faltas de ortografía conocidas en Vivri
+ERRATAS = {"borquel": "broquel", "trejido": "tejido",   # faltas de ortografía conocidas en Vivri
+           "charm": "dije"}                             # en la tienda se llaman Charm; en Vivri, Dije
 
 def norm(s):
     s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower()
