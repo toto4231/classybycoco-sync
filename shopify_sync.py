@@ -157,6 +157,16 @@ def emparejar():
             revisar_lista.append((t, "(misma dirección; no sale en el listado, quizá agotada)", slug)); continue
         sin.append({"id": pid, "titulo": t, "motivo": "no se encontró en Vivri", "opciones": []})
 
+    # Dos productos de Shopify no pueden seguir la misma ficha de Vivri (pasa cuando la buena está agotada
+    # y no sale en el listado, y el script toma la más parecida). Las parejas automáticas repetidas se sueltan.
+    usos = {}
+    for pid, m in mapa.items():
+        for sl in slugs_de(m): usos.setdefault(sl, []).append(pid)
+    for sl, pids in usos.items():
+        if len(pids) < 2: continue
+        for pid in [x for x in pids if not mapa[x]["metodo"].startswith("a mano")]:
+            sin.append({"id": pid, "titulo": mapa[pid]["titulo"], "motivo": "comparte ficha de Vivri con otro producto", "opciones": [sl]})
+            del mapa[pid]
     guardar("mapa.json", mapa); guardar("sin_pareja.json", sin)
     guardar("products.json", sorted({s for m in mapa.values() for s in slugs_de(m)}))
     print("Vivri: %d productos · Shopify: %d productos · emparejados: %d · sin pareja: %d · ignorados a mano: %d"
