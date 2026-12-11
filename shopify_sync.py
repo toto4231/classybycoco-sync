@@ -4,7 +4,8 @@
   python shopify_sync.py --sincronizar               SIMULACIÓN: solo dice qué cambiaría (no toca nada)
   python shopify_sync.py --sincronizar --aplicar     cambia la tienda de verdad
   agrega  --solo <slug>  para probar con una sola pieza.
-Parejas a mano: parejas_manual.json  {"Título exacto en Shopify": "slug-de-vivri"  o  "ignorar"}
+Parejas a mano: parejas_manual.json  {"Título exacto en Shopify": "slug-de-vivri"  o  "ignorar"
+                                      o  {"45 cm": "slug-de-vivri", "60 cm": "otro-slug"} (una ficha por variante)}
 Variables de entorno: SHOPIFY_SHOP (ej. classybycoco), SHOPIFY_CLIENT_ID, SHOPIFY_CLIENT_SECRET"""
 import json, os, re, sys, time, difflib, unicodedata, pathlib, urllib.request, urllib.error
 import discover_vivri as dv
@@ -83,6 +84,10 @@ def norm_nombre(s):
     s = re.sub(r"\b\d{4}\b\s*$", " ", s)
     return re.sub(r"\s+", " ", s).strip()
 
+def slugs_de(m):
+    """Todas las fichas de Vivri que vigila un producto (una, o una por variante)."""
+    return list(m["variantes"].values()) if m.get("variantes") else [m["slug"]]
+
 # ---------- 1) emparejar ----------
 def leer_vivri_completo():
     vivri, n = {}, 1
@@ -129,8 +134,10 @@ def emparejar():
     for pid, p in shop.items():
         t = p["title"]
         if t in manual:
-            if manual[t] == "ignorar": ignorados.append(t)
-            else: mapa[pid] = {"slug": manual[t], "titulo": t, "metodo": "a mano"}
+            v = manual[t]
+            if v == "ignorar": ignorados.append(t)
+            elif isinstance(v, dict): mapa[pid] = {"slug": next(iter(v.values())), "variantes": v, "titulo": t, "metodo": "a mano, por variante"}
+            else: mapa[pid] = {"slug": v, "titulo": t, "metodo": "a mano"}
             continue
         clave = norm_nombre(t)
         c = idx.get(clave, [])
@@ -151,7 +158,7 @@ def emparejar():
         sin.append({"id": pid, "titulo": t, "motivo": "no se encontró en Vivri", "opciones": []})
 
     guardar("mapa.json", mapa); guardar("sin_pareja.json", sin)
-    guardar("products.json", sorted({m["slug"] for m in mapa.values()}))
+    guardar("products.json", sorted({s for m in mapa.values() for s in slugs_de(m)}))
     print("Vivri: %d productos · Shopify: %d productos · emparejados: %d · sin pareja: %d · ignorados a mano: %d"
           % (len(vivri), len(shop), len(mapa), len(sin), len(ignorados)))
     if revisar_lista:
@@ -183,9 +190,10 @@ def planear(prod, item):
     for v in prod["variants"]["nodes"]:
         lab = tallaLabel(v)
         if st == "agotado": hay = False
-        elif tallas:
-            if lab not in tallas: acc.append(("aviso", "talla %s no aparece en Vivri; no se toca" % (lab or v["title"]))); continue
-            hay = tallas[lab]
+        elif tallas and lab in tallas: hay = tallas[lab]
+        elif tallas and len(prod["variants"]["nodes"]) > 1:
+            acc.append(("aviso", "talla %s no aparece en Vivri; no se toca" % (lab or v["title"]))); continue
+        elif tallas: hay = (st == "disponible")   # en Shopify es una sola pieza aunque Vivri tenga opciones (largo, grosor)
         else: hay = (st == "disponible")
         nombre = "talla %s" % v["title"]
         if v["inventoryPolicy"] != "DENY": acc.append(("politica", nombre, v["id"], "no permitir vender sin inventario"))
@@ -194,6 +202,19 @@ def planear(prod, item):
         if hay and not (q and q > 0): acc.append(("cantidad", nombre, v["inventoryItem"]["id"], loc, STOCK_QTY, "Vivri: hay → inventario %d" % STOCK_QTY))
         if not hay and q != 0: acc.append(("cantidad", nombre, v["inventoryItem"]["id"], loc, 0, "Vivri: AGOTADA → inventario 0"))
         if pr and abs(float(v["price"]) - pr) > 0.01: acc.append(("precio", nombre, v["id"], pr, "Vivri cambió el precio: $%s → $%s" % (v["price"], pr)))
+    return acc
+
+def planear_por_variante(prod, variantes, cat):
+    """Para un producto de Shopify cuyas variantes son piezas distintas en Vivri (p. ej. 45 cm y 60 cm)."""
+    clave = {norm(k).replace(" ", ""): s for k, s in variantes.items()}
+    acc = []
+    for v in prod["variants"]["nodes"]:
+        slug = clave.get(tallaLabel(v))
+        if not slug: acc.append(("aviso", "variante %s sin ficha de Vivri asignada; no se toca" % v["title"])); continue
+        item = dict(cat.get(slug) or {})
+        if not item: acc.append(("aviso", "sin datos de Vivri para %s (corre sync_vivri.py)" % slug)); continue
+        if item.get("status") == "eliminado": item["status"] = "agotado"   # solo esa variante va a 0; el producto no pasa a borrador
+        acc += planear(dict(prod, variants={"nodes": [v]}), item)
     return acc
 
 def aplicar_accion(prod, a, loc_default):
@@ -224,11 +245,15 @@ def sincronizar(aplicar, solo=None):
     loc_default = next((l["id"] for l in loc if l["isActive"]), None)
     total = cambios = 0
     for pid, m in mapa.items():
-        if solo and m["slug"] != solo: continue
+        if solo and solo not in slugs_de(m): continue
         if pid not in shop: print("AVISO: el producto '%s' ya no existe en Shopify" % m["titulo"]); continue
-        item = cat.get(m["slug"])
-        if not item: print("AVISO: sin datos de Vivri para '%s' (corre sync_vivri.py)" % m["titulo"]); continue
-        for a in planear(shop[pid], item):
+        if m.get("variantes"):
+            acciones = planear_por_variante(shop[pid], m["variantes"], cat)
+        else:
+            item = cat.get(m["slug"])
+            if not item: print("AVISO: sin datos de Vivri para '%s' (corre sync_vivri.py)" % m["titulo"]); continue
+            acciones = planear(shop[pid], item)
+        for a in acciones:
             total += 1
             if a[0] == "aviso": print("  [aviso] %s · %s" % (m["titulo"], a[1])); continue
             if a[0] == "precio" and not ACTUALIZAR_PRECIOS: print("  [precio, solo aviso] %s · %s · %s" % (m["titulo"], a[1], a[4])); continue

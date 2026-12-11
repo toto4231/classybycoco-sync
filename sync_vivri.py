@@ -65,7 +65,7 @@ def estado(html):
     if txt is None:
         return "desconocido", tl          # no encontramos el bloque: no tocar nada
     sin_stock = bool(AGOTADO.search(txt))
-    con_stock = ("disponible" in txt) and not sin_stock
+    con_stock = bool(re.search(r"disponib", txt)) and not sin_stock   # "Producto Disponible" y "Producto con poca disponibilidad"
     opciones = tl.get("Talla") or (next(iter(tl.values())) if tl else {})
     if opciones:
         if all(not v for v in opciones.values()):
