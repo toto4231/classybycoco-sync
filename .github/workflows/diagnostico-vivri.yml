@@ -1,0 +1,19 @@
+# Guárdalo en tu repositorio como: .github/workflows/diagnostico-vivri.yml
+# y pon diagnostico_vivri.py en la raíz del repositorio.
+# Luego en GitHub: pestaña Actions -> "Diagnóstico Vivri" -> Run workflow.
+
+name: Diagnóstico Vivri
+
+on:
+  workflow_dispatch:
+
+jobs:
+  diagnostico:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Probar acceso a vivri.center
+        run: python diagnostico_vivri.py
