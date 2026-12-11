@@ -447,9 +447,9 @@
   "metodo": "nombre"
  },
  "gid://shopify/Product/10559977095426": {
-  "slug": "cadena-tejido-viviana-aros-oro-dorado-6003-2",
+  "slug": "cadena-tejido-viviana-aros-oro-dorado-talla-4501",
   "titulo": "Cadena Tejido Viviana Aros Oro Dorado",
-  "metodo": "nombre"
+  "metodo": "a mano"
  },
  "gid://shopify/Product/10559977128194": {
   "slug": "collar-le%C3%B3n-ojos-esmeralda-4010",
@@ -469,8 +469,7 @@
  "gid://shopify/Product/10559977357570": {
   "slug": "cadena-tejido-viviana-aros-oro-dorado-6003-2",
   "titulo": "Cadena Tejido Viviana Aros Oro Dorado (larga)",
-  "metodo": "parecido",
-  "nombre_vivri": "Cadena Tejido Viviana Aros Oro Dorado  6003"
+  "metodo": "a mano"
  },
  "gid://shopify/Product/10559977423106": {
   "slug": "cadena-tejido-trigo-ovalado-oro-dorado-4505",
