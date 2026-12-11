@@ -1,1 +1,29 @@
-[]
+[
+ {
+  "id": "gid://shopify/Product/10562284749058",
+  "titulo": "Anillo Mi Corazón Travieso",
+  "motivo": "no se encontró en Vivri",
+  "opciones": []
+ },
+ {
+  "id": "gid://shopify/Product/10562284847362",
+  "titulo": "Pulsera Noche Estrellada",
+  "motivo": "no se encontró en Vivri",
+  "opciones": []
+ },
+ {
+  "id": "gid://shopify/Product/10562383675650",
+  "titulo": "Pulsera Perlas y Esfera",
+  "motivo": "no se encontró en Vivri",
+  "opciones": []
+ },
+ {
+  "id": "gid://shopify/Product/10562383773954",
+  "titulo": "Pulsera Tejido Barbada Abierta Oro Blanco",
+  "motivo": "varias parecidas",
+  "opciones": [
+   "pulsera-tejido-barbada-abierta-oro-dorado-c",
+   "pulsera-tejido-barbada-abierta-oro-dorado-talla-1903-2"
+  ]
+ }
+]
