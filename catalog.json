@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T04:52:29+00:00",
+ "updated": "2026-12-11T08:01:32+00:00",
  "items": {
   "anillo-%C3%B3rbita-de-circonias-c": {
    "url": "https://www.vivri.center/anillo-%C3%B3rbita-de-circonias-c",
@@ -49,13 +49,6 @@
    "price": 600.0,
    "status": "disponible",
    "strikes": 0
-  },
-  "anillo-mi-coraz%C3%B3n-travieso-c": {
-   "url": "https://www.vivri.center/anillo-mi-coraz%C3%B3n-travieso-c",
-   "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
-   "price": 750.0,
-   "status": "agotado",
-   "strikes": 2
   },
   "anillo-poder-magn%C3%A9tico-c": {
    "url": "https://www.vivri.center/anillo-poder-magn%C3%A9tico-c",
@@ -244,7 +237,7 @@
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 300.0,
    "status": "disponible",
-   "strikes": 0
+   "strikes": 1
   },
   "broquel-marquise": {
    "url": "https://www.vivri.center/broquel-marquise",
@@ -897,13 +890,6 @@
    "status": "disponible",
    "strikes": 0
   },
-  "pulsera-noche-estrellada-talla-1806": {
-   "url": "https://www.vivri.center/pulsera-noche-estrellada-talla-1806",
-   "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
-   "price": 1300.0,
-   "status": "disponible",
-   "strikes": 0
-  },
   "pulsera-oblea-estrella-2112": {
    "url": "https://www.vivri.center/pulsera-oblea-estrella-2112",
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
@@ -925,13 +911,6 @@
    "status": "disponible",
    "strikes": 0
   },
-  "pulsera-perlas-y-esfera-1710": {
-   "url": "https://www.vivri.center/pulsera-perlas-y-esfera-1710",
-   "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
-   "price": 850.0,
-   "status": "disponible",
-   "strikes": 1
-  },
   "pulsera-perlas-y-oro-1806": {
    "url": "https://www.vivri.center/pulsera-perlas-y-oro-1806",
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
@@ -945,13 +924,6 @@
    "price": 1000.0,
    "status": "disponible",
    "strikes": 0
-  },
-  "pulsera-tejido-barbada-abierta-oro-blanco-c": {
-   "url": "https://www.vivri.center/pulsera-tejido-barbada-abierta-oro-blanco-c",
-   "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
-   "price": 970.0,
-   "status": "disponible",
-   "strikes": 1
   },
   "pulsera-tejido-cola-topo-o-rat%C3%B3n-c%C3%BAbica-oro-dorado-talla-1801": {
    "url": "https://www.vivri.center/pulsera-tejido-cola-topo-o-rat%C3%B3n-c%C3%BAbica-oro-dorado-talla-1801",
