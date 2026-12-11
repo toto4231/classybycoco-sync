@@ -102,9 +102,14 @@ def leer_vivri_completo():
     if not vivri: raise SystemExit("ERROR: no se encontró ningún producto en Vivri.")
     return vivri
 
+TONOS = {"blanco", "dorado", "amarillo", "rosa", "rosado"}
+
 def por_parecido(clave, idx):
-    """Busca el nombre más parecido. Solo lo acepta si es claro (muy parecido y sin empate)."""
-    puntos = sorted(((difflib.SequenceMatcher(None, clave, k).ratio(), k) for k in idx), reverse=True)[:2]
+    """Busca el nombre más parecido. Solo lo acepta si es claro (muy parecido y sin empate),
+    y nunca entre piezas de distinto tono de oro (p. ej. Oro Blanco con Oro Dorado)."""
+    tono = TONOS & set(clave.split())
+    cand = [k for k in idx if not (tono and (TONOS & set(k.split())) and (TONOS & set(k.split())) != tono)]
+    puntos = sorted(((difflib.SequenceMatcher(None, clave, k).ratio(), k) for k in cand), reverse=True)[:2]
     if not puntos or puntos[0][0] < PARECIDO: return None, []
     mejor, k = puntos[0]
     if len(idx[k]) > 1: return None, idx[k]
@@ -127,6 +132,7 @@ def emparejar():
     shop = productos_shopify()
     vivri = leer_vivri_completo()
     manual = leer("parejas_manual.json", {})
+    anterior = leer("mapa.json", {})   # parejas de la corrida pasada
     idx = {}
     for slug, d in vivri.items():
         if not dv.IGNORAR.search(d["n"]): idx.setdefault(norm_nombre(d["n"]), []).append(slug)
@@ -146,6 +152,12 @@ def emparejar():
             mapa[pid] = {"slug": c[0], "titulo": t, "metodo": "nombre"}; continue
         if len(c) > 1:
             sin.append({"id": pid, "titulo": t, "motivo": "varias coincidencias", "opciones": c}); continue
+        prev = anterior.get(pid)
+        if prev and not prev.get("variantes") and prev.get("metodo") != "a mano":
+            # Ya estaba ligada y ahora no sale en el listado: casi siempre es porque se agotó.
+            # Se conserva la pareja para que la sincronización la ponga en 0 (o en borrador si Vivri la borró).
+            mapa[pid] = dict(prev, titulo=t, metodo="anterior (no sale en el listado; quizá agotada)")
+            revisar_lista.append((t, "(se conserva la pareja anterior; no sale en el listado, quizá agotada)", prev["slug"])); continue
         slug, opciones = por_parecido(clave, idx)
         if slug:
             mapa[pid] = {"slug": slug, "titulo": t, "metodo": "parecido", "nombre_vivri": vivri[slug]["n"]}
