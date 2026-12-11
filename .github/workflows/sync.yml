@@ -2,8 +2,8 @@ name: 2-sincronizar
 # Por ahora SOLO a mano. Cuando todo esté probado, quita el # de las dos líneas de "schedule" para que corra solo cada 3 horas.
 on:
   workflow_dispatch: {}
-  # schedule:
-  #   - cron: "7 */3 * * *"
+  schedule:
+    - cron: "7 */3 * * *"
 permissions: { contents: write }
 concurrency: vivri
 jobs:
