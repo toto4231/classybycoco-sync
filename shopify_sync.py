@@ -7,7 +7,7 @@
 Parejas a mano: parejas_manual.json  {"Título exacto en Shopify": "slug-de-vivri"  o  "ignorar"
                                       o  {"45 cm": "slug-de-vivri", "60 cm": "otro-slug"} (una ficha por variante)}
 Variables de entorno: SHOPIFY_SHOP (ej. classybycoco), SHOPIFY_CLIENT_ID, SHOPIFY_CLIENT_SECRET"""
-import json, os, re, sys, time, difflib, unicodedata, pathlib, urllib.request, urllib.error
+import json, os, re, sys, time, uuid, difflib, unicodedata, pathlib, urllib.request, urllib.error
 import discover_vivri as dv
 import sync_vivri as sv
 
@@ -205,12 +205,12 @@ def planear(prod, item):
             acc.append(("aviso", "talla %s no aparece en Vivri; no se toca" % (lab or v["title"]))); continue
         elif tallas: hay = (st == "disponible")   # en Shopify es una sola pieza aunque Vivri tenga opciones (largo, grosor)
         else: hay = (st == "disponible")
-        nombre = "talla %s" % v["title"]
-        if v["inventoryPolicy"] != "DENY": acc.append(("politica", nombre, v["id"], "no permitir vender sin inventario"))
+        nombre = "talla %s" % v["title"] if v["title"] != "Default Title" else "pieza"
         if not v["inventoryItem"]["tracked"]: acc.append(("rastrear", nombre, v["inventoryItem"]["id"], "activar conteo de inventario"))
         q, loc = cantidad(v)
-        if hay and not (q and q > 0): acc.append(("cantidad", nombre, v["inventoryItem"]["id"], loc, STOCK_QTY, "Vivri: hay → inventario %d" % STOCK_QTY))
-        if not hay and q != 0: acc.append(("cantidad", nombre, v["inventoryItem"]["id"], loc, 0, "Vivri: AGOTADA → inventario 0"))
+        if hay and not (q and q > 0): acc.append(("cantidad", nombre, v["inventoryItem"]["id"], loc, STOCK_QTY, q, "Vivri: hay → inventario %d" % STOCK_QTY))
+        if not hay and q != 0: acc.append(("cantidad", nombre, v["inventoryItem"]["id"], loc, 0, q, "Vivri: AGOTADA → inventario 0"))
+        if v["inventoryPolicy"] != "DENY": acc.append(("politica", nombre, v["id"], "no permitir vender sin inventario"))
         if pr and abs(float(v["price"]) - pr) > 0.01: acc.append(("precio", nombre, v["id"], pr, "Vivri cambió el precio: $%s → $%s" % (v["price"], pr)))
     return acc
 
@@ -235,12 +235,14 @@ def aplicar_accion(prod, a, loc_default):
     elif k == "rastrear":
         r = gql("mutation($i:ID!){inventoryItemUpdate(id:$i,input:{tracked:true}){userErrors{field message}}}", {"i": a[2]}); revisar(r, "inventoryItemUpdate")
     elif k == "cantidad":
-        loc = a[3] or loc_default
+        loc, actual = a[3] or loc_default, a[5]
         if not a[3]:
-            r = gql("mutation($i:ID!,$l:ID!){inventoryActivate(inventoryItemId:$i,locationId:$l){userErrors{field message}}}", {"i": a[2], "l": loc}); revisar(r, "inventoryActivate")
-        r = gql("mutation($in:InventorySetQuantitiesInput!){inventorySetQuantities(input:$in){userErrors{field message}}}",
-                {"in": {"name": "available", "reason": "correction", "ignoreCompareQuantity": True,
-                        "quantities": [{"inventoryItemId": a[2], "locationId": loc, "quantity": a[4]}]}}); revisar(r, "inventorySetQuantities")
+            r = gql('mutation($i:ID!,$l:ID!){inventoryActivate(inventoryItemId:$i,locationId:$l) @idempotent(key:"%s"){userErrors{field message}}}' % uuid.uuid4(),
+                    {"i": a[2], "l": loc}); revisar(r, "inventoryActivate")
+            actual = 0
+        r = gql('mutation($in:InventorySetQuantitiesInput!){inventorySetQuantities(input:$in) @idempotent(key:"%s"){userErrors{field message code}}}' % uuid.uuid4(),
+                {"in": {"name": "available", "reason": "correction",
+                        "quantities": [{"inventoryItemId": a[2], "locationId": loc, "quantity": a[4], "changeFromQuantity": actual or 0}]}}); revisar(r, "inventorySetQuantities")
     elif k == "precio" and ACTUALIZAR_PRECIOS:
         r = gql("mutation($p:ID!,$v:[ProductVariantsBulkInput!]!){productVariantsBulkUpdate(productId:$p,variants:$v){userErrors{field message}}}",
                 {"p": prod["id"], "v": [{"id": a[2], "price": "%.2f" % a[3]}]}); revisar(r, "productVariantsBulkUpdate")
@@ -253,7 +255,7 @@ def sincronizar(aplicar, solo=None):
     shop = productos_shopify()
     loc = gql("{locations(first:5){nodes{id isActive}}}")["locations"]["nodes"]
     loc_default = next((l["id"] for l in loc if l["isActive"]), None)
-    total = cambios = 0
+    total = cambios = 0; fallas = []
     for pid, m in mapa.items():
         if solo and solo not in slugs_de(m): continue
         if pid not in shop: print("AVISO: el producto '%s' ya no existe en Shopify" % m["titulo"]); continue
@@ -264,13 +266,19 @@ def sincronizar(aplicar, solo=None):
             if not item: print("AVISO: sin datos de Vivri para '%s' (corre sync_vivri.py)" % m["titulo"]); continue
             acciones = planear(shop[pid], item)
         for a in acciones:
+            if pid in fallas: break
             total += 1
             if a[0] == "aviso": print("  [aviso] %s · %s" % (m["titulo"], a[1])); continue
             if a[0] == "precio" and not ACTUALIZAR_PRECIOS: print("  [precio, solo aviso] %s · %s · %s" % (m["titulo"], a[1], a[4])); continue
             desc = a[-1]; cambios += 1
             print("  [%s] %s · %s" % ("APLICADO" if aplicar else "SIMULACIÓN", m["titulo"], (a[1] + ": " if a[0] != "borrador" else "") + desc))
-            if aplicar: aplicar_accion(shop[pid], a, loc_default)
+            if aplicar:
+                try: aplicar_accion(shop[pid], a, loc_default)
+                except SystemExit as e:
+                    print("  [ERROR] %s · %s (se salta esta pieza)" % (m["titulo"], e)); fallas.append(pid)
     print("%s: %d cambios %s." % ("Listo" if aplicar else "Simulación terminada", cambios, "aplicados" if aplicar else "propuestos (no se tocó la tienda)"))
+    if fallas:
+        print("ERROR: %d piezas no se pudieron actualizar (ver [ERROR] arriba)." % len(fallas)); sys.exit(1)
 
 if __name__ == "__main__":
     a = sys.argv[1:]
