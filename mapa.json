@@ -104,6 +104,11 @@
   "titulo": "Huggie Lazos de Eternidad",
   "metodo": "nombre"
  },
+ "gid://shopify/Product/10559875973378": {
+  "slug": "huggie-gotas-de-oro-3",
+  "titulo": "Huggie Gotas de Oro",
+  "metodo": "a mano"
+ },
  "gid://shopify/Product/10559876038914": {
   "slug": "huggie-esferitas-divinas",
   "titulo": "Huggie Esferitas Divinas",
@@ -410,10 +415,20 @@
   "titulo": "Anillo Alianza Pura 10",
   "metodo": "nombre"
  },
+ "gid://shopify/Product/10559975686402": {
+  "slug": "cadena-tejido-cord%C3%B3n-salom%C3%B3nico-o-torzal-oro-dorado-4503",
+  "titulo": "Cadena Tejido Cordón Salomónico o Torzal Oro Dorado",
+  "metodo": "a mano"
+ },
  "gid://shopify/Product/10559975719170": {
   "slug": "cadena-tejido-cola-topo-o-rat%C3%B3n-oro-dorado-2",
   "titulo": "Cadena Tejido Cola Topo o Ratón Oro Dorado",
   "metodo": "nombre"
+ },
+ "gid://shopify/Product/10559975751938": {
+  "slug": "cadena-trejido-cubo-trenzado-oro-dorado-c",
+  "titulo": "Cadena Tejido Cubo Trenzado Oro Dorado",
+  "metodo": "a mano"
  },
  "gid://shopify/Product/10559976898818": {
   "slug": "cadena-tejido-aros-texturizados-entrelazados-rect%C3%A1ngulos-oro-dorado-talla-6004",
@@ -637,6 +652,15 @@
   "slug": "collar-rosario-radiante-virgen-de-guadalupe",
   "titulo": "Collar Rosario Radiante Virgen de Guadalupe",
   "metodo": "nombre"
+ },
+ "gid://shopify/Product/10562383479042": {
+  "slug": "cadena-tejido-barabada-cerrada-oro-dorado-4504",
+  "variantes": {
+   "45 cm": "cadena-tejido-barabada-cerrada-oro-dorado-4504",
+   "60 cm": "cadena-tejido-barabada-cerrada-oro-dorado-talla-6003"
+  },
+  "titulo": "Cadena Tejido Barbada Cerrada Oro Dorado",
+  "metodo": "a mano, por variante"
  },
  "gid://shopify/Product/10562383511810": {
   "slug": "pulsera-esplendor-imperial-talla-1710",
