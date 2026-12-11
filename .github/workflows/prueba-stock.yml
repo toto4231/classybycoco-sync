@@ -1,0 +1,17 @@
+# Va en .github/workflows/prueba-stock.yml (junto a sync.yml). Prueba temporal: se puede borrar después.
+name: Prueba stock exacto
+on:
+  workflow_dispatch:
+    inputs:
+      piezas:
+        description: "Slugs de Vivri separados por espacio"
+        default: "huggie-hexagono-de-oro huggie-gotas-de-oro cadena-tejido-viviana-aros-oro-dorado-talla-4501"
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Preguntar stock a Vivri
+        run: python stock_vivri.py --probar ${{ inputs.piezas }}
