@@ -4,13 +4,16 @@
   python shopify_sync.py --sincronizar               SIMULACIÓN: solo dice qué cambiaría (no toca nada)
   python shopify_sync.py --sincronizar --aplicar     cambia la tienda de verdad
   agrega  --solo <slug>  para probar con una sola pieza.
+Parejas a mano: parejas_manual.json  {"Título exacto en Shopify": "slug-de-vivri"  o  "ignorar"}
 Variables de entorno: SHOPIFY_SHOP (ej. classybycoco), SHOPIFY_CLIENT_ID, SHOPIFY_CLIENT_SECRET"""
-import json, os, re, sys, time, unicodedata, pathlib, urllib.request, urllib.error
+import json, os, re, sys, time, difflib, unicodedata, pathlib, urllib.request, urllib.error
 import discover_vivri as dv
+import sync_vivri as sv
 
 API = "2026-10"
 STOCK_QTY = 10               # cuántas piezas "hay" cuando Vivri dice que sí hay
 ACTUALIZAR_PRECIOS = False   # False = solo avisa si Vivri cambió un precio
+PARECIDO = 0.88              # qué tan parecidos deben ser dos nombres para emparejarlos solos (0 a 1)
 ROOT = pathlib.Path(__file__).parent
 SHOP = os.environ.get("SHOPIFY_SHOP", "").replace(".myshopify.com", "")
 _tok = {}
@@ -55,7 +58,7 @@ def revisar(data, clave):
     if errs: raise SystemExit("ERROR en %s: %s" % (clave, json.dumps(errs)[:300]))
 
 PRODUCTOS = """query($after:String){ products(first:20, after:$after){ pageInfo{hasNextPage endCursor}
- nodes{ id title status variants(first:50){ nodes{ id title price inventoryPolicy selectedOptions{name value}
+ nodes{ id title handle status variants(first:50){ nodes{ id title price inventoryPolicy selectedOptions{name value}
   inventoryItem{ id tracked inventoryLevels(first:5){ nodes{ location{id} quantities(names:["available"]){quantity} } } } } } } } }"""
 
 def productos_shopify():
@@ -66,13 +69,22 @@ def productos_shopify():
         if not d["pageInfo"]["hasNextPage"]: return out
         after = d["pageInfo"]["endCursor"]
 
+ERRATAS = {"borquel": "broquel", "trejido": "tejido"}   # faltas de ortografía conocidas en Vivri
+
 def norm(s):
     s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower()
-    return re.sub(r"[^a-z0-9]+", " ", s).strip()
+    s = re.sub(r"[^a-z0-9]+", " ", s).strip()
+    return " ".join(ERRATAS.get(w, w) for w in s.split())
+
+def norm_nombre(s):
+    """Como norm, pero quita el código de talla que Vivri pone en pulseras y cadenas ("Talla 1607", "4505")."""
+    s = norm(s)
+    s = re.sub(r"\btalla \d{3,4}\b", " ", s)
+    s = re.sub(r"\b\d{4}\b\s*$", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
 
 # ---------- 1) emparejar ----------
-def emparejar():
-    shop = productos_shopify()
+def leer_vivri_completo():
     vivri, n = {}, 1
     while n <= dv.MAX_PAG:
         if n > 1: time.sleep(dv.DELAY)
@@ -82,18 +94,72 @@ def emparejar():
         if not [s for s in pag if s not in vivri]: break
         vivri.update(pag); n += 1
     if not vivri: raise SystemExit("ERROR: no se encontró ningún producto en Vivri.")
+    return vivri
+
+def por_parecido(clave, idx):
+    """Busca el nombre más parecido. Solo lo acepta si es claro (muy parecido y sin empate)."""
+    puntos = sorted(((difflib.SequenceMatcher(None, clave, k).ratio(), k) for k in idx), reverse=True)[:2]
+    if not puntos or puntos[0][0] < PARECIDO: return None, []
+    mejor, k = puntos[0]
+    if len(idx[k]) > 1: return None, idx[k]
+    if len(puntos) > 1 and mejor - puntos[1][0] < 0.03: return None, idx[k] + idx[puntos[1][1]]
+    return idx[k][0], []
+
+def por_direccion(p):
+    """Prueba la ficha de Vivri con la misma dirección (handle) que el producto en Shopify.
+    Sirve para piezas que ya no salen en el listado de la categoría (p. ej. agotadas)."""
+    if not p.get("handle"): return None
+    time.sleep(dv.DELAY)
+    st, fin, html = dv.get(dv.BASE + p["handle"])
+    if st != 200 or fin.rstrip("/") == dv.BASE.rstrip("/"): return None
+    nombre = (sv.meta(html, "og:title") or "").replace("VIVRI |", "").strip()
+    if nombre and difflib.SequenceMatcher(None, norm_nombre(nombre), norm_nombre(p["title"])).ratio() >= PARECIDO:
+        return p["handle"]
+    return None
+
+def emparejar():
+    shop = productos_shopify()
+    vivri = leer_vivri_completo()
+    manual = leer("parejas_manual.json", {})
     idx = {}
     for slug, d in vivri.items():
-        if not dv.IGNORAR.search(d["n"]): idx.setdefault(norm(d["n"]), []).append(slug)
-    mapa, sin = {}, []
+        if not dv.IGNORAR.search(d["n"]): idx.setdefault(norm_nombre(d["n"]), []).append(slug)
+
+    mapa, sin, revisar_lista, ignorados = {}, [], [], []
     for pid, p in shop.items():
-        c = idx.get(norm(p["title"]), [])
-        if len(c) == 1: mapa[pid] = {"slug": c[0], "titulo": p["title"]}
-        else: sin.append({"id": pid, "titulo": p["title"], "motivo": "no se encontró en Vivri" if not c else "varias coincidencias", "opciones": c})
+        t = p["title"]
+        if t in manual:
+            if manual[t] == "ignorar": ignorados.append(t)
+            else: mapa[pid] = {"slug": manual[t], "titulo": t, "metodo": "a mano"}
+            continue
+        clave = norm_nombre(t)
+        c = idx.get(clave, [])
+        if len(c) == 1:
+            mapa[pid] = {"slug": c[0], "titulo": t, "metodo": "nombre"}; continue
+        if len(c) > 1:
+            sin.append({"id": pid, "titulo": t, "motivo": "varias coincidencias", "opciones": c}); continue
+        slug, opciones = por_parecido(clave, idx)
+        if slug:
+            mapa[pid] = {"slug": slug, "titulo": t, "metodo": "parecido", "nombre_vivri": vivri[slug]["n"]}
+            revisar_lista.append((t, vivri[slug]["n"], slug)); continue
+        if opciones:
+            sin.append({"id": pid, "titulo": t, "motivo": "varias parecidas", "opciones": opciones}); continue
+        slug = por_direccion(p)
+        if slug:
+            mapa[pid] = {"slug": slug, "titulo": t, "metodo": "dirección (no sale en el listado)"}
+            revisar_lista.append((t, "(misma dirección; no sale en el listado, quizá agotada)", slug)); continue
+        sin.append({"id": pid, "titulo": t, "motivo": "no se encontró en Vivri", "opciones": []})
+
     guardar("mapa.json", mapa); guardar("sin_pareja.json", sin)
     guardar("products.json", sorted({m["slug"] for m in mapa.values()}))
-    print("Vivri: %d productos · Shopify: %d productos · emparejados: %d · sin pareja: %d" % (len(vivri), len(shop), len(mapa), len(sin)))
-    for s in sin: print("  SIN PAREJA:", s["titulo"], "-", s["motivo"], s["opciones"])
+    print("Vivri: %d productos · Shopify: %d productos · emparejados: %d · sin pareja: %d · ignorados a mano: %d"
+          % (len(vivri), len(shop), len(mapa), len(sin), len(ignorados)))
+    if revisar_lista:
+        print("\nEMPAREJADOS SIN NOMBRE IDÉNTICO (revisa que sean la misma pieza):")
+        for t, nv, s in revisar_lista: print("  %s  ->  %s  [%s]" % (t, nv, s))
+    if sin:
+        print("\nSIN PAREJA:")
+        for s in sin: print("  %s - %s %s" % (s["titulo"], s["motivo"], s["opciones"] or ""))
 
 # ---------- 2) sincronizar ----------
 def tallaLabel(v):
