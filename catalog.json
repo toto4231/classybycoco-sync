@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T13:56:14+00:00",
+ "updated": "2026-12-11T15:24:57+00:00",
  "items": {
   "anillo-%C3%B3rbita-de-circonias-c": {
    "url": "https://www.vivri.center/anillo-%C3%B3rbita-de-circonias-c",
@@ -61,8 +61,8 @@
    "url": "https://www.vivri.center/anillo-mi-coraz%C3%B3n-travieso-c",
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 750.0,
-   "strikes": 1,
-   "status": "desconocido",
+   "strikes": 2,
+   "status": "agotado",
    "stock": null
   },
   "anillo-poder-magn%C3%A9tico-c": {
@@ -1133,8 +1133,8 @@
    "url": "https://www.vivri.center/pulsera-noche-estrellada-talla-1806",
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 1300.0,
-   "strikes": 1,
-   "status": "desconocido",
+   "strikes": 2,
+   "status": "agotado",
    "stock": null
   },
   "pulsera-oblea-estrella-2112": {
@@ -1165,8 +1165,8 @@
    "url": "https://www.vivri.center/pulsera-perlas-y-esfera-1710",
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 850.0,
-   "strikes": 1,
-   "status": "desconocido",
+   "strikes": 2,
+   "status": "agotado",
    "stock": null
   },
   "pulsera-perlas-y-oro-1806": {
@@ -1189,8 +1189,8 @@
    "url": "https://www.vivri.center/pulsera-tejido-barbada-abierta-oro-blanco-c",
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 970.0,
-   "strikes": 1,
-   "status": "desconocido",
+   "strikes": 2,
+   "status": "agotado",
    "stock": null
   },
   "pulsera-tejido-cola-topo-o-rat%C3%B3n-c%C3%BAbica-oro-dorado-talla-1801": {
