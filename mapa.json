@@ -234,11 +234,6 @@
   "titulo": "Broquel Marquise",
   "metodo": "nombre"
  },
- "gid://shopify/Product/10559971688706": {
-  "slug": "broquel-arist%C3%B3crata",
-  "titulo": "Broquel Aristócrata",
-  "metodo": "nombre"
- },
  "gid://shopify/Product/10559971721474": {
   "slug": "pulsera-corona-flor-perla-y-cristales-talla-1702",
   "titulo": "Pulsera Corona Flor Perla y Cristales",
@@ -609,32 +604,32 @@
  },
  "gid://shopify/Product/10562383053058": {
   "slug": "dije-telescope-goldfish",
-  "titulo": "Dije Telescope Goldfish",
+  "titulo": "Charm Telescope Goldfish",
   "metodo": "nombre"
  },
  "gid://shopify/Product/10562383118594": {
   "slug": "dije-cruz-celestial",
-  "titulo": "Dije Cruz Celestial",
+  "titulo": "Charm Cruz Celestial",
   "metodo": "nombre"
  },
  "gid://shopify/Product/10562383184130": {
   "slug": "dije-amor-ciervo",
-  "titulo": "Dije Amor Ciervo",
+  "titulo": "Charm Amor Ciervo",
   "metodo": "nombre"
  },
  "gid://shopify/Product/10562383216898": {
   "slug": "dije-sagrado-coraz%C3%B3n-de-jes%C3%BAs",
-  "titulo": "Dije Sagrado Corazón de Jesús",
+  "titulo": "Charm Sagrado Corazón de Jesús",
   "metodo": "nombre"
  },
  "gid://shopify/Product/10562383249666": {
   "slug": "dije-luz-natural",
-  "titulo": "Dije Luz Natural",
+  "titulo": "Charm Luz Natural",
   "metodo": "nombre"
  },
  "gid://shopify/Product/10562383315202": {
   "slug": "dije-loro-de-cristales",
-  "titulo": "Dije Loro de Cristales",
+  "titulo": "Charm Loro de Cristales",
   "metodo": "nombre"
  },
  "gid://shopify/Product/10562383446274": {
@@ -679,6 +674,71 @@
  "gid://shopify/Product/10562383806722": {
   "slug": "anillo-poder-magn%C3%A9tico-c",
   "titulo": "Anillo Poder Magnético",
+  "metodo": "nombre"
+ },
+ "gid://shopify/Product/10585703809282": {
+  "slug": "dije-cruz-lumina",
+  "titulo": "Charm Cruz Lumina",
+  "metodo": "nombre"
+ },
+ "gid://shopify/Product/10585703842050": {
+  "slug": "dije-estrella-m%C3%ADa",
+  "titulo": "Charm Estrella Mía",
+  "metodo": "nombre"
+ },
+ "gid://shopify/Product/10585703940354": {
+  "slug": "dije-conexi%C3%B3n-marina",
+  "titulo": "Charm Conexión Marina",
+  "metodo": "nombre"
+ },
+ "gid://shopify/Product/10585703973122": {
+  "slug": "dije-coraz%C3%B3n-amor-de-flamingos",
+  "titulo": "Charm Corazón Amor de Flamingos",
+  "metodo": "nombre"
+ },
+ "gid://shopify/Product/10585704038658": {
+  "slug": "dije-coraz%C3%B3n-protector",
+  "titulo": "Charm Corazón Protector",
+  "metodo": "nombre"
+ },
+ "gid://shopify/Product/10585704071426": {
+  "slug": "dije-tres-peces",
+  "titulo": "Charm Tres Peces",
+  "metodo": "nombre"
+ },
+ "gid://shopify/Product/10585705120002": {
+  "slug": "dije-pez-koi",
+  "titulo": "Charm Pez Koi",
+  "metodo": "nombre"
+ },
+ "gid://shopify/Product/10585705218306": {
+  "slug": "dije-pez-%C3%A1ngel",
+  "titulo": "Charm Pez Ángel",
+  "metodo": "nombre"
+ },
+ "gid://shopify/Product/10585705251074": {
+  "slug": "dije-estrella-de-sirena",
+  "titulo": "Charm Estrella de Sirena",
+  "metodo": "nombre"
+ },
+ "gid://shopify/Product/10585705283842": {
+  "slug": "dije-delf%C3%ADn-imperial",
+  "titulo": "Charm Delfín Imperial",
+  "metodo": "nombre"
+ },
+ "gid://shopify/Product/10585705349378": {
+  "slug": "dije-super-star",
+  "titulo": "Charm Super Star",
+  "metodo": "nombre"
+ },
+ "gid://shopify/Product/10585705414914": {
+  "slug": "dije-delf%C3%ADn-jugando",
+  "titulo": "Charm Delfín Jugando",
+  "metodo": "nombre"
+ },
+ "gid://shopify/Product/10585705480450": {
+  "slug": "dije-ganesha-de-oro",
+  "titulo": "Charm Ganesha de Oro",
   "metodo": "nombre"
  }
 }
