@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T07:51:01+00:00",
+ "updated": "2026-12-12T09:14:07+00:00",
  "items": {
   "anillo-%C3%B3rbita-de-circonias-c": {
    "url": "https://www.vivri.center/anillo-%C3%B3rbita-de-circonias-c",
@@ -285,8 +285,8 @@
    "url": "https://www.vivri.center/broquel-marquise",
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 350.0,
-   "status": "disponible",
-   "strikes": 1,
+   "status": "agotado",
+   "strikes": 2,
    "stock": null
   },
   "broquel-mo%C3%B1o-l%C3%ADquido": {
@@ -981,8 +981,8 @@
    "url": "https://www.vivri.center/pulsera-colgante-concha-perla",
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 950.0,
-   "status": "disponible",
-   "strikes": 1,
+   "status": "agotado",
+   "strikes": 2,
    "stock": null
   },
   "pulsera-contraste-eterno-talla-1707": {
