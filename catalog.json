@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T17:50:08+00:00",
+ "updated": "2026-12-12T19:29:10+00:00",
  "items": {
   "anillo-%C3%B3rbita-de-circonias-c": {
    "url": "https://www.vivri.center/anillo-%C3%B3rbita-de-circonias-c",
@@ -407,7 +407,7 @@
    "price": 500.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 3
+   "stock": 4
   },
   "collar-imperio-amarillo-3803": {
    "url": "https://www.vivri.center/collar-imperio-amarillo-3803",
@@ -431,7 +431,7 @@
    "price": 700.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 1
+   "stock": 2
   },
   "collar-rosario-radiante-virgen-de-guadalupe": {
    "url": "https://www.vivri.center/collar-rosario-radiante-virgen-de-guadalupe",
@@ -991,7 +991,7 @@
    "price": 800.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 5
+   "stock": 6
   },
   "pulsera-corazones-cristalinos-1506": {
    "url": "https://www.vivri.center/pulsera-corazones-cristalinos-1506",
