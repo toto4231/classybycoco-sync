@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T23:51:13+00:00",
+ "updated": "2026-12-12T01:52:46+00:00",
  "items": {
   "anillo-%C3%B3rbita-de-circonias-c": {
    "url": "https://www.vivri.center/anillo-%C3%B3rbita-de-circonias-c",
@@ -269,8 +269,8 @@
    "url": "https://www.vivri.center/borquel-joya-real",
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 800.0,
-   "status": "disponible",
-   "strikes": 1,
+   "status": "agotado",
+   "strikes": 2,
    "stock": null
   },
   "broquel-arist%C3%B3crata": {
