@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T22:25:32+00:00",
+ "updated": "2026-12-13T23:42:59+00:00",
  "items": {
   "anillo-%C3%B3rbita-de-circonias-c": {
    "url": "https://www.vivri.center/anillo-%C3%B3rbita-de-circonias-c",
@@ -111,7 +111,7 @@
    "price": 850.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 7
+   "stock": 6
   },
   "arete-desmontable-coraz%C3%B3n": {
    "url": "https://www.vivri.center/arete-desmontable-coraz%C3%B3n",
@@ -143,7 +143,7 @@
    "price": 1000.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 13
+   "stock": 12
   },
   "arete-dual-pav%C3%A9": {
    "url": "https://www.vivri.center/arete-dual-pav%C3%A9",
@@ -175,7 +175,7 @@
    "price": 400.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 6
+   "stock": 5
   },
   "arete-olas-din%C3%A1micas": {
    "url": "https://www.vivri.center/arete-olas-din%C3%A1micas",
@@ -191,7 +191,7 @@
    "price": 700.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 4
+   "stock": 3
   },
   "arete-ramal-de-oro": {
    "url": "https://www.vivri.center/arete-ramal-de-oro",
@@ -199,7 +199,7 @@
    "price": 500.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 4
+   "stock": 3
   },
   "arracada-abombada": {
    "url": "https://www.vivri.center/arracada-abombada",
@@ -207,7 +207,7 @@
    "price": 700.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 6
+   "stock": 5
   },
   "arracada-c%C3%ADrculos-y-l%C3%ADneas-texturizadas": {
    "url": "https://www.vivri.center/arracada-c%C3%ADrculos-y-l%C3%ADneas-texturizadas",
@@ -302,8 +302,8 @@
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 600.0,
    "status": "disponible",
-   "strikes": 0,
-   "stock": 1
+   "strikes": 1,
+   "stock": null
   },
   "cadena-eslabones-diamantados-texturizados-oro-dorado-talla-6002": {
    "url": "https://www.vivri.center/cadena-eslabones-diamantados-texturizados-oro-dorado-talla-6002",
@@ -863,7 +863,7 @@
    "price": 600.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 14
+   "stock": 13
   },
   "huggie-marquesa-2": {
    "url": "https://www.vivri.center/huggie-marquesa-2",
