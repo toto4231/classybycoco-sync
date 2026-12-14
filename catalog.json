@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T23:42:59+00:00",
+ "updated": "2026-12-14T01:57:23+00:00",
  "items": {
   "anillo-%C3%B3rbita-de-circonias-c": {
    "url": "https://www.vivri.center/anillo-%C3%B3rbita-de-circonias-c",
@@ -143,7 +143,7 @@
    "price": 1000.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 12
+   "stock": 13
   },
   "arete-dual-pav%C3%A9": {
    "url": "https://www.vivri.center/arete-dual-pav%C3%A9",
@@ -175,7 +175,7 @@
    "price": 400.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 5
+   "stock": 6
   },
   "arete-olas-din%C3%A1micas": {
    "url": "https://www.vivri.center/arete-olas-din%C3%A1micas",
@@ -191,7 +191,7 @@
    "price": 700.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 3
+   "stock": 4
   },
   "arete-ramal-de-oro": {
    "url": "https://www.vivri.center/arete-ramal-de-oro",
@@ -207,7 +207,7 @@
    "price": 700.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 5
+   "stock": 6
   },
   "arracada-c%C3%ADrculos-y-l%C3%ADneas-texturizadas": {
    "url": "https://www.vivri.center/arracada-c%C3%ADrculos-y-l%C3%ADneas-texturizadas",
@@ -301,8 +301,8 @@
    "url": "https://www.vivri.center/broquel-ovalado-abombado",
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 600.0,
-   "status": "disponible",
-   "strikes": 1,
+   "status": "agotado",
+   "strikes": 2,
    "stock": null
   },
   "cadena-eslabones-diamantados-texturizados-oro-dorado-talla-6002": {
@@ -615,7 +615,7 @@
    "price": 400.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 10
+   "stock": 9
   },
   "huggie-centro-de-luz": {
    "url": "https://www.vivri.center/huggie-centro-de-luz",
@@ -703,7 +703,7 @@
    "price": 650.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 2
+   "stock": 1
   },
   "huggie-destello-central": {
    "url": "https://www.vivri.center/huggie-destello-central",
@@ -751,7 +751,7 @@
    "price": 450.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 9
+   "stock": 8
   },
   "huggie-gala-real": {
    "url": "https://www.vivri.center/huggie-gala-real",
@@ -887,7 +887,7 @@
    "price": 500.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 12
+   "stock": 11
   },
   "huggie-mo%C3%B1ito-chic": {
    "url": "https://www.vivri.center/huggie-mo%C3%B1ito-chic",
