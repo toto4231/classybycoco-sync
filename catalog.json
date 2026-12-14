@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T01:57:23+00:00",
+ "updated": "2026-12-14T03:30:16+00:00",
  "items": {
   "anillo-%C3%B3rbita-de-circonias-c": {
    "url": "https://www.vivri.center/anillo-%C3%B3rbita-de-circonias-c",
@@ -301,9 +301,9 @@
    "url": "https://www.vivri.center/broquel-ovalado-abombado",
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 600.0,
-   "status": "agotado",
-   "strikes": 2,
-   "stock": null
+   "status": "disponible",
+   "strikes": 0,
+   "stock": 1
   },
   "cadena-eslabones-diamantados-texturizados-oro-dorado-talla-6002": {
    "url": "https://www.vivri.center/cadena-eslabones-diamantados-texturizados-oro-dorado-talla-6002",
