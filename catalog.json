@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T18:11:45+00:00",
+ "updated": "2026-12-15T19:40:55+00:00",
  "items": {
   "anillo-%C3%B3rbita-de-circonias-c": {
    "url": "https://www.vivri.center/anillo-%C3%B3rbita-de-circonias-c",
@@ -103,7 +103,7 @@
    "price": 800.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 4
+   "stock": 3
   },
   "arete-colgante-imperial": {
    "url": "https://www.vivri.center/arete-colgante-imperial",
@@ -111,7 +111,7 @@
    "price": 850.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 4
+   "stock": 3
   },
   "arete-desmontable-coraz%C3%B3n": {
    "url": "https://www.vivri.center/arete-desmontable-coraz%C3%B3n",
@@ -727,7 +727,7 @@
    "price": 500.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 7
+   "stock": 6
   },
   "huggie-esquinas-con-luces": {
    "url": "https://www.vivri.center/huggie-esquinas-con-luces",
@@ -991,7 +991,7 @@
    "price": 800.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 6
+   "stock": 5
   },
   "pulsera-corazones-cristalinos-1506": {
    "url": "https://www.vivri.center/pulsera-corazones-cristalinos-1506",
@@ -1223,7 +1223,7 @@
    "price": 1250.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 2
+   "stock": 1
   }
  }
 }
