@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T03:28:00+00:00",
+ "updated": "2026-12-15T04:53:46+00:00",
  "items": {
   "anillo-%C3%B3rbita-de-circonias-c": {
    "url": "https://www.vivri.center/anillo-%C3%B3rbita-de-circonias-c",
@@ -95,7 +95,7 @@
    "price": 850.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 10
+   "stock": 9
   },
   "arete-audaz-estructura": {
    "url": "https://www.vivri.center/arete-audaz-estructura",
@@ -103,7 +103,7 @@
    "price": 800.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 5
+   "stock": 4
   },
   "arete-colgante-imperial": {
    "url": "https://www.vivri.center/arete-colgante-imperial",
@@ -327,7 +327,7 @@
    "price": 700.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 20
+   "stock": 19
   },
   "cadena-tejido-barabada-cerrada-oro-dorado-talla-6003": {
    "url": "https://www.vivri.center/cadena-tejido-barabada-cerrada-oro-dorado-talla-6003",
@@ -935,7 +935,7 @@
    "price": 400.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 13
+   "stock": 12
   },
   "huggie-rombos-reales": {
    "url": "https://www.vivri.center/huggie-rombos-reales",
@@ -999,7 +999,7 @@
    "price": 1550.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 13
+   "stock": 11
   },
   "pulsera-corona-flor-perla-y-cristales-talla-1702": {
    "url": "https://www.vivri.center/pulsera-corona-flor-perla-y-cristales-talla-1702",
@@ -1175,7 +1175,7 @@
    "price": 900.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 10
+   "stock": 9
   },
   "pulsera-promesa-eterna-talla-1707": {
    "url": "https://www.vivri.center/pulsera-promesa-eterna-talla-1707",
@@ -1213,8 +1213,8 @@
    "url": "https://www.vivri.center/pulsera-tres-perlas-encadenadas",
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 800.0,
-   "status": "disponible",
-   "strikes": 1,
+   "status": "agotado",
+   "strikes": 2,
    "stock": null
   },
   "pulsera-u-glamour": {
