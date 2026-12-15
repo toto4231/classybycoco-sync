@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T00:01:28+00:00",
+ "updated": "2026-12-15T01:56:34+00:00",
  "items": {
   "anillo-%C3%B3rbita-de-circonias-c": {
    "url": "https://www.vivri.center/anillo-%C3%B3rbita-de-circonias-c",
@@ -22,8 +22,8 @@
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 900.0,
    "status": "disponible",
-   "strikes": 0,
-   "stock": 1
+   "strikes": 1,
+   "stock": null
   },
   "anillo-alianza-pura-2": {
    "url": "https://www.vivri.center/anillo-alianza-pura-2",
@@ -31,7 +31,7 @@
    "price": 900.0,
    "status": "agotado",
    "strikes": 2,
-   "stock": 0
+   "stock": null
   },
   "anillo-brillos-discretos-2": {
    "url": "https://www.vivri.center/anillo-brillos-discretos-2",
@@ -111,7 +111,7 @@
    "price": 850.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 5
+   "stock": 6
   },
   "arete-desmontable-coraz%C3%B3n": {
    "url": "https://www.vivri.center/arete-desmontable-coraz%C3%B3n",
@@ -319,7 +319,7 @@
    "price": 730.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 19
+   "stock": 17
   },
   "cadena-tejido-barabada-cerrada-oro-dorado-4504": {
    "url": "https://www.vivri.center/cadena-tejido-barabada-cerrada-oro-dorado-4504",
@@ -327,7 +327,7 @@
    "price": 700.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 19
+   "stock": 20
   },
   "cadena-tejido-barabada-cerrada-oro-dorado-talla-6003": {
    "url": "https://www.vivri.center/cadena-tejido-barabada-cerrada-oro-dorado-talla-6003",
@@ -343,7 +343,7 @@
    "price": 510.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 3
+   "stock": 4
   },
   "cadena-tejido-cord%C3%B3n-salom%C3%B3nico-o-torzal-oro-dorado-4503": {
    "url": "https://www.vivri.center/cadena-tejido-cord%C3%B3n-salom%C3%B3nico-o-torzal-oro-dorado-4503",
@@ -359,7 +359,7 @@
    "price": 700.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 2
+   "stock": 1
   },
   "cadena-tejido-trigo-ovalado-oro-dorado-4505": {
    "url": "https://www.vivri.center/cadena-tejido-trigo-ovalado-oro-dorado-4505",
@@ -431,7 +431,7 @@
    "price": 700.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 2
+   "stock": 1
   },
   "collar-rosario-radiante-virgen-de-guadalupe": {
    "url": "https://www.vivri.center/collar-rosario-radiante-virgen-de-guadalupe",
@@ -447,7 +447,7 @@
    "price": 400.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 2
+   "stock": 3
   },
   "dije-conexi%C3%B3n-marina": {
    "url": "https://www.vivri.center/dije-conexi%C3%B3n-marina",
@@ -463,7 +463,7 @@
    "price": 600.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 3
+   "stock": 2
   },
   "dije-coraz%C3%B3n-protector": {
    "url": "https://www.vivri.center/dije-coraz%C3%B3n-protector",
@@ -519,7 +519,7 @@
    "price": 550.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 4
+   "stock": 5
   },
   "dije-ganesha-de-oro": {
    "url": "https://www.vivri.center/dije-ganesha-de-oro",
@@ -535,7 +535,7 @@
    "price": 700.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 12
+   "stock": 13
   },
   "dije-luz-natural": {
    "url": "https://www.vivri.center/dije-luz-natural",
@@ -598,8 +598,8 @@
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 550.0,
    "status": "disponible",
-   "strikes": 0,
-   "stock": 1
+   "strikes": 1,
+   "stock": null
   },
   "huggie-barbada-glamour": {
    "url": "https://www.vivri.center/huggie-barbada-glamour",
@@ -935,7 +935,7 @@
    "price": 400.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 13
+   "stock": 12
   },
   "huggie-rombos-reales": {
    "url": "https://www.vivri.center/huggie-rombos-reales",
@@ -959,7 +959,7 @@
    "price": 1400.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 11
+   "stock": 10
   },
   "pulsera-belleza-aut%C3%A9ntica": {
    "url": "https://www.vivri.center/pulsera-belleza-aut%C3%A9ntica",
@@ -1175,7 +1175,7 @@
    "price": 900.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 12
+   "stock": 10
   },
   "pulsera-promesa-eterna-talla-1707": {
    "url": "https://www.vivri.center/pulsera-promesa-eterna-talla-1707",
