@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T02:34:15+00:00",
+ "updated": "2026-12-16T03:57:47+00:00",
  "items": {
   "anillo-%C3%B3rbita-de-circonias-c": {
    "url": "https://www.vivri.center/anillo-%C3%B3rbita-de-circonias-c",
@@ -814,8 +814,8 @@
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 500.0,
    "status": "disponible",
-   "strikes": 0,
-   "stock": 1
+   "strikes": 1,
+   "stock": null
   },
   "huggie-lineal-negro": {
    "url": "https://www.vivri.center/huggie-lineal-negro",
@@ -1055,7 +1055,7 @@
    "price": 1450.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 15
+   "stock": 14
   },
   "pulsera-eslabones-hamsas-2109": {
    "url": "https://www.vivri.center/pulsera-eslabones-hamsas-2109",
@@ -1087,7 +1087,7 @@
    "price": 1350.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 11
+   "stock": 10
   },
   "pulsera-flor-imperial-1712": {
    "url": "https://www.vivri.center/pulsera-flor-imperial-1712",
