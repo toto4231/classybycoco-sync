@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T19:00:29+00:00",
+ "updated": "2026-12-16T20:21:18+00:00",
  "items": {
   "anillo-%C3%B3rbita-de-circonias-c": {
    "url": "https://www.vivri.center/anillo-%C3%B3rbita-de-circonias-c",
@@ -101,8 +101,8 @@
    "url": "https://www.vivri.center/arete-audaz-estructura",
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 800.0,
-   "status": "disponible",
-   "strikes": 1,
+   "status": "agotado",
+   "strikes": 2,
    "stock": null
   },
   "arete-colgante-imperial": {
@@ -223,7 +223,7 @@
    "price": 800.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 2
+   "stock": 1
   },
   "arracada-diamantadas-cl%C3%A1sicas": {
    "url": "https://www.vivri.center/arracada-diamantadas-cl%C3%A1sicas",
@@ -373,8 +373,8 @@
    "url": "https://www.vivri.center/cadena-tejido-viviana-aros-oro-dorado-6003-2",
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 650.0,
-   "status": "disponible",
-   "strikes": 1,
+   "status": "agotado",
+   "strikes": 2,
    "stock": null
   },
   "cadena-tejido-viviana-aros-oro-dorado-talla-4501": {
@@ -391,7 +391,7 @@
    "price": 670.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 17
+   "stock": 16
   },
   "cadena-trejido-cubo-trenzado-oro-dorado-c": {
    "url": "https://www.vivri.center/cadena-trejido-cubo-trenzado-oro-dorado-c",
@@ -429,8 +429,8 @@
    "url": "https://www.vivri.center/collar-obleas-azucaradas-4103",
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 700.0,
-   "status": "disponible",
-   "strikes": 1,
+   "status": "agotado",
+   "strikes": 2,
    "stock": null
   },
   "collar-rosario-radiante-virgen-de-guadalupe": {
@@ -461,8 +461,8 @@
    "url": "https://www.vivri.center/dije-coraz%C3%B3n-amor-de-flamingos",
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 600.0,
-   "status": "disponible",
-   "strikes": 1,
+   "status": "agotado",
+   "strikes": 2,
    "stock": null
   },
   "dije-coraz%C3%B3n-protector": {
@@ -487,7 +487,7 @@
    "price": 450.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 6
+   "stock": 5
   },
   "dije-delf%C3%ADn-imperial": {
    "url": "https://www.vivri.center/dije-delf%C3%ADn-imperial",
@@ -631,7 +631,7 @@
    "price": 450.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 11
+   "stock": 10
   },
   "huggie-cl%C3%A1sica-sofisticada": {
    "url": "https://www.vivri.center/huggie-cl%C3%A1sica-sofisticada",
@@ -855,7 +855,7 @@
    "price": 400.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 12
+   "stock": 11
   },
   "huggie-m%C3%BAltiples-deseos": {
    "url": "https://www.vivri.center/huggie-m%C3%BAltiples-deseos",
@@ -879,7 +879,7 @@
    "price": 500.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 13
+   "stock": 11
   },
   "huggie-mercurio-l%C3%ADquido": {
    "url": "https://www.vivri.center/huggie-mercurio-l%C3%ADquido",
@@ -1031,7 +1031,7 @@
    "price": 950.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 11
+   "stock": 10
   },
   "pulsera-esclava-kids-coraz%C3%B3n-cartier-o-f%C3%ADgaro-oro-blanco-1603": {
    "url": "https://www.vivri.center/pulsera-esclava-kids-coraz%C3%B3n-cartier-o-f%C3%ADgaro-oro-blanco-1603",
@@ -1159,7 +1159,7 @@
    "price": 1300.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 17
+   "stock": 16
   },
   "pulsera-perlas-y-esfera-1710": {
    "url": "https://www.vivri.center/pulsera-perlas-y-esfera-1710",
