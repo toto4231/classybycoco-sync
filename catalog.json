@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-16T14:39:03+00:00",
+ "updated": "2026-12-16T15:57:25+00:00",
  "items": {
   "anillo-%C3%B3rbita-de-circonias-c": {
    "url": "https://www.vivri.center/anillo-%C3%B3rbita-de-circonias-c",
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 800.0,
    "status": "disponible",
-   "strikes": 0,
-   "stock": 3
+   "strikes": 1,
+   "stock": null
   },
   "anillo-alianza-para-siempre-2": {
    "url": "https://www.vivri.center/anillo-alianza-para-siempre-2",
@@ -95,7 +95,7 @@
    "price": 850.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 9
+   "stock": 7
   },
   "arete-audaz-estructura": {
    "url": "https://www.vivri.center/arete-audaz-estructura",
@@ -103,7 +103,7 @@
    "price": 800.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 3
+   "stock": 2
   },
   "arete-colgante-imperial": {
    "url": "https://www.vivri.center/arete-colgante-imperial",
@@ -135,7 +135,7 @@
    "price": 750.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 16
+   "stock": 15
   },
   "arete-destello-rectangular": {
    "url": "https://www.vivri.center/arete-destello-rectangular",
@@ -151,7 +151,7 @@
    "price": 900.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 4
+   "stock": 3
   },
   "arete-elegante-destellos": {
    "url": "https://www.vivri.center/arete-elegante-destellos",
@@ -165,8 +165,8 @@
    "url": "https://www.vivri.center/arete-estrellas-acabado-opalescente",
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 800.0,
-   "status": "disponible",
-   "strikes": 1,
+   "status": "agotado",
+   "strikes": 2,
    "stock": null
   },
   "arete-fantas%C3%ADa-radiante": {
@@ -175,7 +175,7 @@
    "price": 400.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 6
+   "stock": 5
   },
   "arete-olas-din%C3%A1micas": {
    "url": "https://www.vivri.center/arete-olas-din%C3%A1micas",
@@ -215,7 +215,7 @@
    "price": 750.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 3
+   "stock": 2
   },
   "arracada-deslumbrante": {
    "url": "https://www.vivri.center/arracada-deslumbrante",
@@ -295,15 +295,15 @@
    "price": 650.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 4
+   "stock": 2
   },
   "broquel-ovalado-abombado": {
    "url": "https://www.vivri.center/broquel-ovalado-abombado",
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 600.0,
    "status": "disponible",
-   "strikes": 0,
-   "stock": 1
+   "strikes": 1,
+   "stock": null
   },
   "cadena-eslabones-diamantados-texturizados-oro-dorado-talla-6002": {
    "url": "https://www.vivri.center/cadena-eslabones-diamantados-texturizados-oro-dorado-talla-6002",
@@ -319,7 +319,7 @@
    "price": 730.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 18
+   "stock": 17
   },
   "cadena-tejido-barabada-cerrada-oro-dorado-4504": {
    "url": "https://www.vivri.center/cadena-tejido-barabada-cerrada-oro-dorado-4504",
@@ -335,7 +335,7 @@
    "price": 720.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 6
+   "stock": 5
   },
   "cadena-tejido-cola-topo-o-rat%C3%B3n-oro-dorado-2": {
    "url": "https://www.vivri.center/cadena-tejido-cola-topo-o-rat%C3%B3n-oro-dorado-2",
@@ -367,7 +367,7 @@
    "price": 550.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 2
+   "stock": 1
   },
   "cadena-tejido-viviana-aros-oro-dorado-6003-2": {
    "url": "https://www.vivri.center/cadena-tejido-viviana-aros-oro-dorado-6003-2",
@@ -423,7 +423,7 @@
    "price": 650.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 9
+   "stock": 8
   },
   "collar-obleas-azucaradas-4103": {
    "url": "https://www.vivri.center/collar-obleas-azucaradas-4103",
@@ -447,7 +447,7 @@
    "price": 400.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 2
+   "stock": 1
   },
   "dije-conexi%C3%B3n-marina": {
    "url": "https://www.vivri.center/dije-conexi%C3%B3n-marina",
@@ -455,7 +455,7 @@
    "price": 400.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 9
+   "stock": 8
   },
   "dije-coraz%C3%B3n-amor-de-flamingos": {
    "url": "https://www.vivri.center/dije-coraz%C3%B3n-amor-de-flamingos",
@@ -471,7 +471,7 @@
    "price": 600.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 5
+   "stock": 4
   },
   "dije-cruz-celestial": {
    "url": "https://www.vivri.center/dije-cruz-celestial",
@@ -487,7 +487,7 @@
    "price": 450.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 8
+   "stock": 6
   },
   "dije-delf%C3%ADn-imperial": {
    "url": "https://www.vivri.center/dije-delf%C3%ADn-imperial",
@@ -502,8 +502,8 @@
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 550.0,
    "status": "disponible",
-   "strikes": 0,
-   "stock": 1
+   "strikes": 1,
+   "stock": null
   },
   "dije-estrella-de-sirena": {
    "url": "https://www.vivri.center/dije-estrella-de-sirena",
@@ -511,7 +511,7 @@
    "price": 400.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 12
+   "stock": 10
   },
   "dije-estrella-m%C3%ADa": {
    "url": "https://www.vivri.center/dije-estrella-m%C3%ADa",
@@ -519,7 +519,7 @@
    "price": 550.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 4
+   "stock": 3
   },
   "dije-ganesha-de-oro": {
    "url": "https://www.vivri.center/dije-ganesha-de-oro",
@@ -542,8 +542,8 @@
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 300.0,
    "status": "disponible",
-   "strikes": 0,
-   "stock": 1
+   "strikes": 1,
+   "stock": null
   },
   "dije-pez-%C3%A1ngel": {
    "url": "https://www.vivri.center/dije-pez-%C3%A1ngel",
@@ -567,7 +567,7 @@
    "price": 700.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 7
+   "stock": 6
   },
   "dije-super-star": {
    "url": "https://www.vivri.center/dije-super-star",
@@ -575,7 +575,7 @@
    "price": 500.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 6
+   "stock": 5
   },
   "dije-telescope-goldfish": {
    "url": "https://www.vivri.center/dije-telescope-goldfish",
@@ -615,7 +615,7 @@
    "price": 400.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 9
+   "stock": 8
   },
   "huggie-centro-de-luz": {
    "url": "https://www.vivri.center/huggie-centro-de-luz",
@@ -639,7 +639,7 @@
    "price": 350.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 8
+   "stock": 7
   },
   "huggie-corazones-de-amor": {
    "url": "https://www.vivri.center/huggie-corazones-de-amor",
@@ -670,8 +670,8 @@
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 400.0,
    "status": "disponible",
-   "strikes": 0,
-   "stock": 1
+   "strikes": 1,
+   "stock": null
   },
   "huggie-cristales-baguette": {
    "url": "https://www.vivri.center/huggie-cristales-baguette",
@@ -719,7 +719,7 @@
    "price": 250.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 7
+   "stock": 6
   },
   "huggie-eslabones-gucci": {
    "url": "https://www.vivri.center/huggie-eslabones-gucci",
@@ -727,7 +727,7 @@
    "price": 500.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 6
+   "stock": 5
   },
   "huggie-esquinas-con-luces": {
    "url": "https://www.vivri.center/huggie-esquinas-con-luces",
@@ -790,8 +790,8 @@
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 450.0,
    "status": "disponible",
-   "strikes": 0,
-   "stock": 2
+   "strikes": 1,
+   "stock": null
   },
   "huggie-l%C3%ADneas-de-cristales": {
    "url": "https://www.vivri.center/huggie-l%C3%ADneas-de-cristales",
@@ -814,8 +814,8 @@
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 500.0,
    "status": "disponible",
-   "strikes": 0,
-   "stock": 1
+   "strikes": 1,
+   "stock": null
   },
   "huggie-lineal-negro": {
    "url": "https://www.vivri.center/huggie-lineal-negro",
@@ -879,7 +879,7 @@
    "price": 500.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 14
+   "stock": 13
   },
   "huggie-mercurio-l%C3%ADquido": {
    "url": "https://www.vivri.center/huggie-mercurio-l%C3%ADquido",
@@ -965,8 +965,8 @@
    "url": "https://www.vivri.center/pulsera-belleza-aut%C3%A9ntica",
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 1200.0,
-   "status": "disponible",
-   "strikes": 1,
+   "status": "agotado",
+   "strikes": 2,
    "stock": null
   },
   "pulsera-box-chain-torcida-oro-dorado-2001": {
@@ -1039,7 +1039,7 @@
    "price": 520.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 4
+   "stock": 2
   },
   "pulsera-esfera-centro-1605": {
    "url": "https://www.vivri.center/pulsera-esfera-centro-1605",
@@ -1047,7 +1047,7 @@
    "price": 750.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 11
+   "stock": 10
   },
   "pulsera-eslabones-con-esferitas-1809": {
    "url": "https://www.vivri.center/pulsera-eslabones-con-esferitas-1809",
@@ -1094,8 +1094,8 @@
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 1000.0,
    "status": "disponible",
-   "strikes": 0,
-   "stock": 1
+   "strikes": 1,
+   "stock": null
   },
   "pulsera-luces-radiantes-1604": {
    "url": "https://www.vivri.center/pulsera-luces-radiantes-1604",
@@ -1119,7 +1119,7 @@
    "price": 950.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 13
+   "stock": 12
   },
   "pulsera-merinera-y-cubana-1906": {
    "url": "https://www.vivri.center/pulsera-merinera-y-cubana-1906",
@@ -1175,7 +1175,7 @@
    "price": 900.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 8
+   "stock": 7
   },
   "pulsera-promesa-eterna-talla-1707": {
    "url": "https://www.vivri.center/pulsera-promesa-eterna-talla-1707",
@@ -1199,7 +1199,7 @@
    "price": 600.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 2
+   "stock": 1
   },
   "pulsera-tr%C3%A9boles-de-luz-talla-1607": {
    "url": "https://www.vivri.center/pulsera-tr%C3%A9boles-de-luz-talla-1607",
@@ -1207,7 +1207,7 @@
    "price": 1000.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 3
+   "stock": 1
   },
   "pulsera-tres-perlas-encadenadas": {
    "url": "https://www.vivri.center/pulsera-tres-perlas-encadenadas",
@@ -1222,8 +1222,8 @@
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 1250.0,
    "status": "disponible",
-   "strikes": 0,
-   "stock": 1
+   "strikes": 1,
+   "stock": null
   }
  }
 }
