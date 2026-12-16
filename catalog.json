@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T01:31:00+00:00",
+ "updated": "2026-12-16T02:34:15+00:00",
  "items": {
   "anillo-%C3%B3rbita-de-circonias-c": {
    "url": "https://www.vivri.center/anillo-%C3%B3rbita-de-circonias-c",
@@ -701,8 +701,8 @@
    "url": "https://www.vivri.center/huggie-curva-abombada",
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 650.0,
-   "status": "disponible",
-   "strikes": 1,
+   "status": "agotado",
+   "strikes": 2,
    "stock": null
   },
   "huggie-destello-central": {
