@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T21:53:58+00:00",
+ "updated": "2026-12-17T23:16:50+00:00",
  "items": {
   "anillo-%C3%B3rbita-de-circonias-c": {
    "url": "https://www.vivri.center/anillo-%C3%B3rbita-de-circonias-c",
@@ -222,8 +222,8 @@
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 800.0,
    "status": "disponible",
-   "strikes": 0,
-   "stock": 1
+   "strikes": 1,
+   "stock": null
   },
   "arracada-diamantadas-cl%C3%A1sicas": {
    "url": "https://www.vivri.center/arracada-diamantadas-cl%C3%A1sicas",
@@ -479,7 +479,7 @@
    "price": 500.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 6
+   "stock": 5
   },
   "dije-cruz-lumina": {
    "url": "https://www.vivri.center/dije-cruz-lumina",
@@ -487,7 +487,7 @@
    "price": 450.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 3
+   "stock": 2
   },
   "dije-delf%C3%ADn-imperial": {
    "url": "https://www.vivri.center/dije-delf%C3%ADn-imperial",
@@ -887,7 +887,7 @@
    "price": 500.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 10
+   "stock": 9
   },
   "huggie-mo%C3%B1ito-chic": {
    "url": "https://www.vivri.center/huggie-mo%C3%B1ito-chic",
@@ -1005,8 +1005,8 @@
    "url": "https://www.vivri.center/pulsera-corona-flor-perla-y-cristales-talla-1702",
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 900.0,
-   "status": "disponible",
-   "strikes": 1,
+   "status": "agotado",
+   "strikes": 2,
    "stock": null
   },
   "pulsera-dise%C3%B1o-u-1806": {
