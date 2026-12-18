@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T15:54:16+00:00",
+ "updated": "2026-12-18T17:25:07+00:00",
  "items": {
   "anillo-%C3%B3rbita-de-circonias-c": {
    "url": "https://www.vivri.center/anillo-%C3%B3rbita-de-circonias-c",
@@ -239,7 +239,7 @@
    "price": 900.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 9
+   "stock": 8
   },
   "arracada-infinidad-de-cubos": {
    "url": "https://www.vivri.center/arracada-infinidad-de-cubos",
@@ -247,7 +247,7 @@
    "price": 750.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 13
+   "stock": 12
   },
   "arracada-pent%C3%A1gono-encantado": {
    "url": "https://www.vivri.center/arracada-pent%C3%A1gono-encantado",
@@ -263,7 +263,7 @@
    "price": 800.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 11
+   "stock": 10
   },
   "borquel-joya-real": {
    "url": "https://www.vivri.center/borquel-joya-real",
@@ -895,7 +895,7 @@
    "price": 400.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 5
+   "stock": 4
   },
   "huggie-ondas-y-destellos": {
    "url": "https://www.vivri.center/huggie-ondas-y-destellos",
@@ -975,7 +975,7 @@
    "price": 620.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 11
+   "stock": 10
   },
   "pulsera-colgante-concha-perla": {
    "url": "https://www.vivri.center/pulsera-colgante-concha-perla",
@@ -1037,8 +1037,8 @@
    "url": "https://www.vivri.center/pulsera-esclava-kids-coraz%C3%B3n-cartier-o-f%C3%ADgaro-oro-blanco-1603",
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 520.0,
-   "status": "disponible",
-   "strikes": 1,
+   "status": "agotado",
+   "strikes": 2,
    "stock": null
   },
   "pulsera-esfera-centro-1605": {
