@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T21:46:50+00:00",
+ "updated": "2026-12-19T23:14:31+00:00",
  "items": {
   "anillo-%C3%B3rbita-de-circonias-c": {
    "url": "https://www.vivri.center/anillo-%C3%B3rbita-de-circonias-c",
@@ -159,7 +159,7 @@
    "price": 550.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 3
+   "stock": 1
   },
   "arete-estrellas-acabado-opalescente": {
    "url": "https://www.vivri.center/arete-estrellas-acabado-opalescente",
@@ -319,7 +319,7 @@
    "price": 730.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 8
+   "stock": 9
   },
   "cadena-tejido-barabada-cerrada-oro-dorado-4504": {
    "url": "https://www.vivri.center/cadena-tejido-barabada-cerrada-oro-dorado-4504",
@@ -391,7 +391,7 @@
    "price": 670.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 12
+   "stock": 13
   },
   "cadena-trejido-cubo-trenzado-oro-dorado-c": {
    "url": "https://www.vivri.center/cadena-trejido-cubo-trenzado-oro-dorado-c",
@@ -782,8 +782,8 @@
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 300.0,
    "status": "disponible",
-   "strikes": 1,
-   "stock": null
+   "strikes": 0,
+   "stock": 1
   },
   "huggie-hilera-de-circonias": {
    "url": "https://www.vivri.center/huggie-hilera-de-circonias",
@@ -975,7 +975,7 @@
    "price": 620.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 10
+   "stock": 9
   },
   "pulsera-colgante-concha-perla": {
    "url": "https://www.vivri.center/pulsera-colgante-concha-perla",
