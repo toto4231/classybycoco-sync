@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T18:54:18+00:00",
+ "updated": "2026-12-19T20:13:54+00:00",
  "items": {
   "anillo-%C3%B3rbita-de-circonias-c": {
    "url": "https://www.vivri.center/anillo-%C3%B3rbita-de-circonias-c",
@@ -174,8 +174,8 @@
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 400.0,
    "status": "disponible",
-   "strikes": 0,
-   "stock": 1
+   "strikes": 1,
+   "stock": null
   },
   "arete-olas-din%C3%A1micas": {
    "url": "https://www.vivri.center/arete-olas-din%C3%A1micas",
@@ -351,7 +351,7 @@
    "price": 530.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 10
+   "stock": 9
   },
   "cadena-tejido-trigo-diamantada-r%C3%ADgido-oro-dorado-6001": {
    "url": "https://www.vivri.center/cadena-tejido-trigo-diamantada-r%C3%ADgido-oro-dorado-6001",
@@ -663,7 +663,7 @@
    "price": 450.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 9
+   "stock": 8
   },
   "huggie-coronitas-troqueladas": {
    "url": "https://www.vivri.center/huggie-coronitas-troqueladas",
@@ -847,7 +847,7 @@
    "price": 450.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 12
+   "stock": 13
   },
   "huggie-luneta-ovalada": {
    "url": "https://www.vivri.center/huggie-luneta-ovalada",
