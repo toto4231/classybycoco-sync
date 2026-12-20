@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T05:24:20+00:00",
+ "updated": "2026-12-20T07:07:12+00:00",
  "items": {
   "anillo-%C3%B3rbita-de-circonias-c": {
    "url": "https://www.vivri.center/anillo-%C3%B3rbita-de-circonias-c",
@@ -517,8 +517,8 @@
    "url": "https://www.vivri.center/dije-estrella-m%C3%ADa",
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 550.0,
-   "status": "disponible",
-   "strikes": 1,
+   "status": "agotado",
+   "strikes": 2,
    "stock": null
   },
   "dije-ganesha-de-oro": {
