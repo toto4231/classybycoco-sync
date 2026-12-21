@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T08:52:19+00:00",
+ "updated": "2026-12-21T10:13:09+00:00",
  "items": {
   "anillo-%C3%B3rbita-de-circonias-c": {
    "url": "https://www.vivri.center/anillo-%C3%B3rbita-de-circonias-c",
@@ -558,8 +558,8 @@
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 350.0,
    "status": "disponible",
-   "strikes": 0,
-   "stock": 1
+   "strikes": 1,
+   "stock": null
   },
   "dije-sagrado-coraz%C3%B3n-de-jes%C3%BAs": {
    "url": "https://www.vivri.center/dije-sagrado-coraz%C3%B3n-de-jes%C3%BAs",
@@ -615,7 +615,7 @@
    "price": 400.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 7
+   "stock": 8
   },
   "huggie-centro-de-luz": {
    "url": "https://www.vivri.center/huggie-centro-de-luz",
@@ -670,8 +670,8 @@
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 400.0,
    "status": "disponible",
-   "strikes": 1,
-   "stock": null
+   "strikes": 0,
+   "stock": 1
   },
   "huggie-cristales-baguette": {
    "url": "https://www.vivri.center/huggie-cristales-baguette",
@@ -687,7 +687,7 @@
    "price": 450.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 6
+   "stock": 7
   },
   "huggie-cubos-impresionantes": {
    "url": "https://www.vivri.center/huggie-cubos-impresionantes",
@@ -775,7 +775,7 @@
    "price": 350.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 14
+   "stock": 15
   },
   "huggie-hex%C3%A1gono-de-oro-5": {
    "url": "https://www.vivri.center/huggie-hex%C3%A1gono-de-oro-5",
@@ -807,7 +807,7 @@
    "price": 400.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 8
+   "stock": 9
   },
   "huggie-lazos-de-eternidad": {
    "url": "https://www.vivri.center/huggie-lazos-de-eternidad",
@@ -855,7 +855,7 @@
    "price": 400.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 10
+   "stock": 11
   },
   "huggie-m%C3%BAltiples-deseos": {
    "url": "https://www.vivri.center/huggie-m%C3%BAltiples-deseos",
@@ -895,7 +895,7 @@
    "price": 400.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 3
+   "stock": 4
   },
   "huggie-ondas-y-destellos": {
    "url": "https://www.vivri.center/huggie-ondas-y-destellos",
