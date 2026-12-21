@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T21:56:13+00:00",
+ "updated": "2026-12-21T23:26:16+00:00",
  "items": {
   "anillo-%C3%B3rbita-de-circonias-c": {
    "url": "https://www.vivri.center/anillo-%C3%B3rbita-de-circonias-c",
@@ -231,7 +231,7 @@
    "price": 750.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 11
+   "stock": 10
   },
   "arracada-espirales-entrelazados": {
    "url": "https://www.vivri.center/arracada-espirales-entrelazados",
@@ -239,7 +239,7 @@
    "price": 900.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 7
+   "stock": 6
   },
   "arracada-infinidad-de-cubos": {
    "url": "https://www.vivri.center/arracada-infinidad-de-cubos",
@@ -247,7 +247,7 @@
    "price": 750.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 11
+   "stock": 10
   },
   "arracada-pent%C3%A1gono-encantado": {
    "url": "https://www.vivri.center/arracada-pent%C3%A1gono-encantado",
@@ -615,7 +615,7 @@
    "price": 400.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 8
+   "stock": 7
   },
   "huggie-centro-de-luz": {
    "url": "https://www.vivri.center/huggie-centro-de-luz",
@@ -639,7 +639,7 @@
    "price": 350.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 3
+   "stock": 2
   },
   "huggie-corazones-de-amor": {
    "url": "https://www.vivri.center/huggie-corazones-de-amor",
