@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T05:49:06+00:00",
+ "updated": "2026-12-21T07:37:45+00:00",
  "items": {
   "anillo-%C3%B3rbita-de-circonias-c": {
    "url": "https://www.vivri.center/anillo-%C3%B3rbita-de-circonias-c",
@@ -239,7 +239,7 @@
    "price": 900.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 8
+   "stock": 7
   },
   "arracada-infinidad-de-cubos": {
    "url": "https://www.vivri.center/arracada-infinidad-de-cubos",
@@ -807,7 +807,7 @@
    "price": 400.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 10
+   "stock": 9
   },
   "huggie-lazos-de-eternidad": {
    "url": "https://www.vivri.center/huggie-lazos-de-eternidad",
