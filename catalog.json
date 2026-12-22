@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T20:31:59+00:00",
+ "updated": "2026-12-22T21:52:45+00:00",
  "items": {
   "anillo-%C3%B3rbita-de-circonias-c": {
    "url": "https://www.vivri.center/anillo-%C3%B3rbita-de-circonias-c",
@@ -247,7 +247,7 @@
    "price": 750.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 10
+   "stock": 9
   },
   "arracada-pent%C3%A1gono-encantado": {
    "url": "https://www.vivri.center/arracada-pent%C3%A1gono-encantado",
@@ -1181,8 +1181,8 @@
    "url": "https://www.vivri.center/pulsera-promesa-eterna-talla-1707",
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 1000.0,
-   "status": "disponible",
-   "strikes": 1,
+   "status": "agotado",
+   "strikes": 2,
    "stock": null
   },
   "pulsera-tejido-barbada-abierta-oro-blanco-c": {
