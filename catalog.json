@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T20:27:42+00:00",
+ "updated": "2026-12-24T21:54:21+00:00",
  "items": {
   "anillo-%C3%B3rbita-de-circonias-c": {
    "url": "https://www.vivri.center/anillo-%C3%B3rbita-de-circonias-c",
@@ -471,7 +471,7 @@
    "price": 600.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 2
+   "stock": 1
   },
   "dije-cruz-celestial": {
    "url": "https://www.vivri.center/dije-cruz-celestial",
@@ -927,7 +927,7 @@
    "price": 450.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 16
+   "stock": 15
   },
   "huggie-rombos-escamas": {
    "url": "https://www.vivri.center/huggie-rombos-escamas",
