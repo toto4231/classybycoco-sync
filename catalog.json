@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T16:04:01+00:00",
+ "updated": "2026-12-24T17:31:21+00:00",
  "items": {
   "anillo-%C3%B3rbita-de-circonias-c": {
    "url": "https://www.vivri.center/anillo-%C3%B3rbita-de-circonias-c",
@@ -342,7 +342,7 @@
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 510.0,
    "status": "eliminado",
-   "strikes": 3,
+   "strikes": 2,
    "stock": null
   },
   "cadena-tejido-cord%C3%B3n-salom%C3%B3nico-o-torzal-oro-dorado-4503": {
@@ -1198,7 +1198,7 @@
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 600.0,
    "status": "eliminado",
-   "strikes": 3,
+   "strikes": 2,
    "stock": null
   },
   "pulsera-tr%C3%A9boles-de-luz-talla-1607": {
