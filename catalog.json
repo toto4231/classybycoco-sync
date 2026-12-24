@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T14:35:38+00:00",
+ "updated": "2026-12-24T16:04:01+00:00",
  "items": {
   "anillo-%C3%B3rbita-de-circonias-c": {
    "url": "https://www.vivri.center/anillo-%C3%B3rbita-de-circonias-c",
@@ -341,8 +341,8 @@
    "url": "https://www.vivri.center/cadena-tejido-cola-topo-o-rat%C3%B3n-oro-dorado-2",
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 510.0,
-   "status": "agotado",
-   "strikes": 2,
+   "status": "eliminado",
+   "strikes": 3,
    "stock": null
   },
   "cadena-tejido-cord%C3%B3n-salom%C3%B3nico-o-torzal-oro-dorado-4503": {
@@ -1197,8 +1197,8 @@
    "url": "https://www.vivri.center/pulsera-tejido-cola-topo-o-rat%C3%B3n-c%C3%BAbica-oro-dorado-talla-1801",
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 600.0,
-   "status": "agotado",
-   "strikes": 2,
+   "status": "eliminado",
+   "strikes": 3,
    "stock": null
   },
   "pulsera-tr%C3%A9boles-de-luz-talla-1607": {
