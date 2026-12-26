@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T23:21:58+00:00",
+ "updated": "2026-12-26T01:12:32+00:00",
  "items": {
   "anillo-%C3%B3rbita-de-circonias-c": {
    "url": "https://www.vivri.center/anillo-%C3%B3rbita-de-circonias-c",
@@ -399,15 +399,15 @@
    "price": 510.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 25
+   "stock": 24
   },
   "collar-esencia-violeta-4003": {
    "url": "https://www.vivri.center/collar-esencia-violeta-4003",
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 500.0,
    "status": "disponible",
-   "strikes": 0,
-   "stock": 1
+   "strikes": 1,
+   "stock": null
   },
   "collar-imperio-amarillo-3803": {
    "url": "https://www.vivri.center/collar-imperio-amarillo-3803",
@@ -479,7 +479,7 @@
    "price": 500.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 2
+   "stock": 1
   },
   "dije-cruz-lumina": {
    "url": "https://www.vivri.center/dije-cruz-lumina",
@@ -494,8 +494,8 @@
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 650.0,
    "status": "disponible",
-   "strikes": 0,
-   "stock": 1
+   "strikes": 1,
+   "stock": null
   },
   "dije-delf%C3%ADn-jugando": {
    "url": "https://www.vivri.center/dije-delf%C3%ADn-jugando",
@@ -535,7 +535,7 @@
    "price": 700.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 11
+   "stock": 10
   },
   "dije-luz-natural": {
    "url": "https://www.vivri.center/dije-luz-natural",
@@ -591,7 +591,7 @@
    "price": 200.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 3
+   "stock": 2
   },
   "huggie-arte-de-lujo": {
    "url": "https://www.vivri.center/huggie-arte-de-lujo",
@@ -951,7 +951,7 @@
    "price": 850.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 12
+   "stock": 11
   },
   "pulsera-arte-gala-cristalina-1704": {
    "url": "https://www.vivri.center/pulsera-arte-gala-cristalina-1704",
@@ -1031,7 +1031,7 @@
    "price": 950.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 9
+   "stock": 8
   },
   "pulsera-esclava-kids-coraz%C3%B3n-cartier-o-f%C3%ADgaro-oro-blanco-1603": {
    "url": "https://www.vivri.center/pulsera-esclava-kids-coraz%C3%B3n-cartier-o-f%C3%ADgaro-oro-blanco-1603",
@@ -1087,7 +1087,7 @@
    "price": 1350.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 6
+   "stock": 5
   },
   "pulsera-flor-imperial-1712": {
    "url": "https://www.vivri.center/pulsera-flor-imperial-1712",
