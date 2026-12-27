@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T09:54:08+00:00",
+ "updated": "2026-12-27T11:26:02+00:00",
  "items": {
   "anillo-%C3%B3rbita-de-circonias-c": {
    "url": "https://www.vivri.center/anillo-%C3%B3rbita-de-circonias-c",
@@ -207,7 +207,7 @@
    "price": 700.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 6
+   "stock": 5
   },
   "arracada-c%C3%ADrculos-y-l%C3%ADneas-texturizadas": {
    "url": "https://www.vivri.center/arracada-c%C3%ADrculos-y-l%C3%ADneas-texturizadas",
@@ -951,7 +951,7 @@
    "price": 850.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 11
+   "stock": 10
   },
   "pulsera-arte-gala-cristalina-1704": {
    "url": "https://www.vivri.center/pulsera-arte-gala-cristalina-1704",
