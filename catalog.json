@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T01:22:07+00:00",
+ "updated": "2026-12-28T02:39:57+00:00",
  "items": {
   "anillo-%C3%B3rbita-de-circonias-c": {
    "url": "https://www.vivri.center/anillo-%C3%B3rbita-de-circonias-c",
@@ -149,8 +149,8 @@
    "url": "https://www.vivri.center/arete-dual-pav%C3%A9",
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 900.0,
-   "status": "disponible",
-   "strikes": 1,
+   "status": "agotado",
+   "strikes": 2,
    "stock": null
   },
   "arete-elegante-destellos": {
