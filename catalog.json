@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T20:32:31+00:00",
+ "updated": "2026-12-29T21:56:54+00:00",
  "items": {
   "anillo-%C3%B3rbita-de-circonias-c": {
    "url": "https://www.vivri.center/anillo-%C3%B3rbita-de-circonias-c",
@@ -413,8 +413,8 @@
    "url": "https://www.vivri.center/collar-imperio-amarillo-3803",
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 850.0,
-   "status": "disponible",
-   "strikes": 1,
+   "status": "agotado",
+   "strikes": 2,
    "stock": null
   },
   "collar-le%C3%B3n-ojos-esmeralda-4010": {
@@ -782,8 +782,8 @@
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 300.0,
    "status": "disponible",
-   "strikes": 0,
-   "stock": 1
+   "strikes": 1,
+   "stock": null
   },
   "huggie-hilera-de-circonias": {
    "url": "https://www.vivri.center/huggie-hilera-de-circonias",
