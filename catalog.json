@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T05:40:40+00:00",
+ "updated": "2026-12-30T07:20:19+00:00",
  "items": {
   "anillo-%C3%B3rbita-de-circonias-c": {
    "url": "https://www.vivri.center/anillo-%C3%B3rbita-de-circonias-c",
@@ -239,7 +239,7 @@
    "price": 900.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 6
+   "stock": 5
   },
   "arracada-infinidad-de-cubos": {
    "url": "https://www.vivri.center/arracada-infinidad-de-cubos",
@@ -391,7 +391,7 @@
    "price": 670.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 13
+   "stock": 12
   },
   "cadena-trejido-cubo-trenzado-oro-dorado-c": {
    "url": "https://www.vivri.center/cadena-trejido-cubo-trenzado-oro-dorado-c",
