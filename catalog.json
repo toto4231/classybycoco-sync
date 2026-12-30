@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T17:33:49+00:00",
+ "updated": "2026-12-30T19:04:45+00:00",
  "items": {
   "anillo-%C3%B3rbita-de-circonias-c": {
    "url": "https://www.vivri.center/anillo-%C3%B3rbita-de-circonias-c",
@@ -118,8 +118,8 @@
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 600.0,
    "status": "disponible",
-   "strikes": 1,
-   "stock": null
+   "strikes": 0,
+   "stock": 1
   },
   "arete-desmontable-flores-corazones": {
    "url": "https://www.vivri.center/arete-desmontable-flores-corazones",
@@ -173,8 +173,8 @@
    "url": "https://www.vivri.center/arete-fantas%C3%ADa-radiante",
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 400.0,
-   "status": "disponible",
-   "strikes": 1,
+   "status": "agotado",
+   "strikes": 2,
    "stock": null
   },
   "arete-olas-din%C3%A1micas": {
@@ -197,8 +197,8 @@
    "url": "https://www.vivri.center/arete-ramal-de-oro",
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 500.0,
-   "status": "disponible",
-   "strikes": 1,
+   "status": "agotado",
+   "strikes": 2,
    "stock": null
   },
   "arracada-abombada": {
@@ -349,8 +349,8 @@
    "url": "https://www.vivri.center/cadena-tejido-cord%C3%B3n-salom%C3%B3nico-o-torzal-oro-dorado-4503",
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 530.0,
-   "status": "disponible",
-   "strikes": 1,
+   "status": "agotado",
+   "strikes": 2,
    "stock": null
   },
   "cadena-tejido-trigo-diamantada-r%C3%ADgido-oro-dorado-6001": {
@@ -399,7 +399,7 @@
    "price": 510.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 24
+   "stock": 23
   },
   "collar-esencia-violeta-4003": {
    "url": "https://www.vivri.center/collar-esencia-violeta-4003",
@@ -565,8 +565,8 @@
    "url": "https://www.vivri.center/dije-sagrado-coraz%C3%B3n-de-jes%C3%BAs",
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 700.0,
-   "status": "disponible",
-   "strikes": 1,
+   "status": "agotado",
+   "strikes": 2,
    "stock": null
   },
   "dije-super-star": {
@@ -735,7 +735,7 @@
    "price": 700.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 8
+   "stock": 7
   },
   "huggie-estrella-coraz%C3%B3n": {
    "url": "https://www.vivri.center/huggie-estrella-coraz%C3%B3n",
@@ -807,7 +807,7 @@
    "price": 400.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 9
+   "stock": 8
   },
   "huggie-lazos-de-eternidad": {
    "url": "https://www.vivri.center/huggie-lazos-de-eternidad",
@@ -895,7 +895,7 @@
    "price": 400.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 3
+   "stock": 2
   },
   "huggie-ondas-y-destellos": {
    "url": "https://www.vivri.center/huggie-ondas-y-destellos",
@@ -951,7 +951,7 @@
    "price": 850.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 5
+   "stock": 4
   },
   "pulsera-arte-gala-cristalina-1704": {
    "url": "https://www.vivri.center/pulsera-arte-gala-cristalina-1704",
@@ -975,7 +975,7 @@
    "price": 620.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 4
+   "stock": 5
   },
   "pulsera-colgante-concha-perla": {
    "url": "https://www.vivri.center/pulsera-colgante-concha-perla",
@@ -1047,7 +1047,7 @@
    "price": 750.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 5
+   "stock": 4
   },
   "pulsera-eslabones-con-esferitas-1809": {
    "url": "https://www.vivri.center/pulsera-eslabones-con-esferitas-1809",
@@ -1087,7 +1087,7 @@
    "price": 1350.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 5
+   "stock": 4
   },
   "pulsera-flor-imperial-1712": {
    "url": "https://www.vivri.center/pulsera-flor-imperial-1712",
