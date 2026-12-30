@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T01:13:20+00:00",
+ "updated": "2026-12-30T02:37:49+00:00",
  "items": {
   "anillo-%C3%B3rbita-de-circonias-c": {
    "url": "https://www.vivri.center/anillo-%C3%B3rbita-de-circonias-c",
@@ -327,7 +327,7 @@
    "price": 700.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 19
+   "stock": 18
   },
   "cadena-tejido-barabada-cerrada-oro-dorado-talla-6003": {
    "url": "https://www.vivri.center/cadena-tejido-barabada-cerrada-oro-dorado-talla-6003",
@@ -341,8 +341,8 @@
    "url": "https://www.vivri.center/cadena-tejido-cola-topo-o-rat%C3%B3n-oro-dorado-2",
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 510.0,
-   "status": "disponible",
-   "strikes": 1,
+   "status": "agotado",
+   "strikes": 2,
    "stock": null
   },
   "cadena-tejido-cord%C3%B3n-salom%C3%B3nico-o-torzal-oro-dorado-4503": {
@@ -478,8 +478,8 @@
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 500.0,
    "status": "disponible",
-   "strikes": 0,
-   "stock": 1
+   "strikes": 1,
+   "stock": null
   },
   "dije-cruz-lumina": {
    "url": "https://www.vivri.center/dije-cruz-lumina",
@@ -487,7 +487,7 @@
    "price": 450.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 2
+   "stock": 1
   },
   "dije-delf%C3%ADn-imperial": {
    "url": "https://www.vivri.center/dije-delf%C3%ADn-imperial",
@@ -591,7 +591,7 @@
    "price": 200.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 2
+   "stock": 1
   },
   "huggie-arte-de-lujo": {
    "url": "https://www.vivri.center/huggie-arte-de-lujo",
@@ -639,7 +639,7 @@
    "price": 350.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 2
+   "stock": 1
   },
   "huggie-corazones-de-amor": {
    "url": "https://www.vivri.center/huggie-corazones-de-amor",
@@ -951,7 +951,7 @@
    "price": 850.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 10
+   "stock": 9
   },
   "pulsera-arte-gala-cristalina-1704": {
    "url": "https://www.vivri.center/pulsera-arte-gala-cristalina-1704",
@@ -975,7 +975,7 @@
    "price": 620.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 8
+   "stock": 7
   },
   "pulsera-colgante-concha-perla": {
    "url": "https://www.vivri.center/pulsera-colgante-concha-perla",
@@ -1015,7 +1015,7 @@
    "price": 1000.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 5
+   "stock": 3
   },
   "pulsera-enigma-talla-2010": {
    "url": "https://www.vivri.center/pulsera-enigma-talla-2010",
@@ -1055,7 +1055,7 @@
    "price": 1450.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 15
+   "stock": 14
   },
   "pulsera-eslabones-hamsas-2109": {
    "url": "https://www.vivri.center/pulsera-eslabones-hamsas-2109",
@@ -1079,7 +1079,7 @@
    "price": 850.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 4
+   "stock": 3
   },
   "pulsera-exquisita-riqueza": {
    "url": "https://www.vivri.center/pulsera-exquisita-riqueza",
