@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T20:31:23+00:00",
+ "updated": "2026-12-30T21:55:47+00:00",
  "items": {
   "anillo-%C3%B3rbita-de-circonias-c": {
    "url": "https://www.vivri.center/anillo-%C3%B3rbita-de-circonias-c",
@@ -117,8 +117,8 @@
    "url": "https://www.vivri.center/arete-desmontable-coraz%C3%B3n",
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 600.0,
-   "status": "disponible",
-   "strikes": 1,
+   "status": "agotado",
+   "strikes": 2,
    "stock": null
   },
   "arete-desmontable-flores-corazones": {
@@ -207,7 +207,7 @@
    "price": 700.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 4
+   "stock": 3
   },
   "arracada-c%C3%ADrculos-y-l%C3%ADneas-texturizadas": {
    "url": "https://www.vivri.center/arracada-c%C3%ADrculos-y-l%C3%ADneas-texturizadas",
@@ -317,8 +317,8 @@
    "url": "https://www.vivri.center/cadena-tejido-aros-texturizados-entrelazados-rect%C3%A1ngulos-oro-dorado-talla-6004",
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 730.0,
-   "status": "disponible",
-   "strikes": 1,
+   "status": "agotado",
+   "strikes": 2,
    "stock": null
   },
   "cadena-tejido-barabada-cerrada-oro-dorado-4504": {
@@ -1013,8 +1013,8 @@
    "url": "https://www.vivri.center/pulsera-dise%C3%B1o-u-1806",
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 1000.0,
-   "status": "disponible",
-   "strikes": 1,
+   "status": "agotado",
+   "strikes": 2,
    "stock": null
   },
   "pulsera-enigma-talla-2010": {
@@ -1023,7 +1023,7 @@
    "price": 900.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 10
+   "stock": 9
   },
   "pulsera-entrelazada-glamour-talla-1909": {
    "url": "https://www.vivri.center/pulsera-entrelazada-glamour-talla-1909",
