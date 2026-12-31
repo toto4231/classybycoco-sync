@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T07:22:30+00:00",
+ "updated": "2026-12-31T08:40:27+00:00",
  "items": {
   "anillo-%C3%B3rbita-de-circonias-c": {
    "url": "https://www.vivri.center/anillo-%C3%B3rbita-de-circonias-c",
@@ -549,8 +549,8 @@
    "url": "https://www.vivri.center/dije-pez-%C3%A1ngel",
    "img": "https://vivri.site/wp-content/uploads/HEADER-PRODUCTOS_2_MX-1.jpg",
    "price": 350.0,
-   "status": "disponible",
-   "strikes": 1,
+   "status": "agotado",
+   "strikes": 2,
    "stock": null
   },
   "dije-pez-koi": {
