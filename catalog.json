@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T21:52:16+00:00",
+ "updated": "2026-12-31T23:24:23+00:00",
  "items": {
   "anillo-%C3%B3rbita-de-circonias-c": {
    "url": "https://www.vivri.center/anillo-%C3%B3rbita-de-circonias-c",
@@ -207,7 +207,7 @@
    "price": 700.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 2
+   "stock": 1
   },
   "arracada-c%C3%ADrculos-y-l%C3%ADneas-texturizadas": {
    "url": "https://www.vivri.center/arracada-c%C3%ADrculos-y-l%C3%ADneas-texturizadas",
@@ -263,7 +263,7 @@
    "price": 800.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 8
+   "stock": 7
   },
   "borquel-joya-real": {
    "url": "https://www.vivri.center/borquel-joya-real",
