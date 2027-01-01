@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T21:51:07+00:00",
+ "updated": "2027-01-01T23:20:16+00:00",
  "items": {
   "anillo-%C3%B3rbita-de-circonias-c": {
    "url": "https://www.vivri.center/anillo-%C3%B3rbita-de-circonias-c",
@@ -663,7 +663,7 @@
    "price": 450.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 7
+   "stock": 6
   },
   "huggie-coronitas-troqueladas": {
    "url": "https://www.vivri.center/huggie-coronitas-troqueladas",
@@ -743,7 +743,7 @@
    "price": 450.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 11
+   "stock": 10
   },
   "huggie-flama-de-oro": {
    "url": "https://www.vivri.center/huggie-flama-de-oro",
@@ -975,7 +975,7 @@
    "price": 620.0,
    "status": "disponible",
    "strikes": 0,
-   "stock": 2
+   "stock": 3
   },
   "pulsera-colgante-concha-perla": {
    "url": "https://www.vivri.center/pulsera-colgante-concha-perla",
